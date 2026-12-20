@@ -1,0 +1,152 @@
+{
+  "task": 2,
+  "length": 10.0,
+  "lane_width": 0.6,
+  "tape_width": 0.019,
+  "lanes": [
+    {
+      "index": 0,
+      "name": "right",
+      "center_y": -0.3
+    },
+    {
+      "index": 1,
+      "name": "left",
+      "center_y": 0.3
+    }
+  ],
+  "tapes": [
+    {
+      "y": -0.6,
+      "kind": "outer",
+      "name": "outer_right"
+    },
+    {
+      "y": 0.0,
+      "kind": "divider",
+      "name": "divider_1"
+    },
+    {
+      "y": 0.6,
+      "kind": "outer",
+      "name": "outer_left"
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obstacle_1",
+      "lane": 0,
+      "x": 5.5,
+      "y": -0.3,
+      "size": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "yaw": 0.0
+    },
+    {
+      "name": "obstacle_2",
+      "lane": 1,
+      "x": 8.0,
+      "y": 0.3,
+      "size": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "yaw": 0.0
+    }
+  ],
+  "start": {
+    "x": -0.2909,
+    "y": -0.3,
+    "yaw": 0.0
+  },
+  "start_lane": 0,
+  "geometry": {
+    "variant": "cad",
+    "wheel_radius": 0.0321,
+    "wheel_width": 0.026,
+    "wheel_separation": 0.3538,
+    "wheel_mass": 0.023096,
+    "chassis": {
+      "x_min": -0.0858,
+      "x_max": 0.2909,
+      "width": 0.4,
+      "z_min": 0.0,
+      "height": 0.228,
+      "mass": 3.602,
+      "com": [
+        0.0916,
+        0.0,
+        0.0928
+      ]
+    },
+    "caster": {
+      "x": 0.174,
+      "radius": 0.012
+    },
+    "footprint": {
+      "x_min": -0.0858,
+      "x_max": 0.2909,
+      "half_width": 0.2
+    },
+    "cad_chassis_pose": {
+      "xyz": [
+        0.25124,
+        0.4851,
+        0.25642
+      ],
+      "rpy": [
+        -0.006281,
+        0.012897,
+        -2.023999
+      ]
+    },
+    "cad_wheel_rpy": [
+      -3.135305,
+      -0.012897,
+      1.117601
+    ],
+    "cad_wheel_mesh_offset": 0.00911,
+    "camera": {
+      "x": 0.266,
+      "y": -0.0075,
+      "z": 0.247,
+      "pitch": 0.0,
+      "hfov": 1.3,
+      "width": 320,
+      "height": 240,
+      "rate": 20.0,
+      "roi_x_near": 0.8,
+      "roi_x_far": 1.7
+    },
+    "imu": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.072,
+      "rate": 100.0
+    },
+    "ultrasonic": {
+      "left": {
+        "x": 0.273,
+        "y": 0.051,
+        "z": 0.161,
+        "yaw": 0.0
+      },
+      "right": {
+        "x": 0.273,
+        "y": -0.061,
+        "z": 0.161,
+        "yaw": 0.0
+      },
+      "fov": 0.42,
+      "min_range": 0.02,
+      "max_range": 2.0
+    }
+  },
+  "seed": 1,
+  "encoder_sigma": 0.02,
+  "vision_demo": false
+}

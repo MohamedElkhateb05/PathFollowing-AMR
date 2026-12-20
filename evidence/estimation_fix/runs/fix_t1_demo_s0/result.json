@@ -1,0 +1,65 @@
+{
+ "end": "finished",
+ "success": true,
+ "clean": true,
+ "finish_time": 23.000000000000004,
+ "lane_sequence": [
+  "single"
+ ],
+ "expected_lane_sequence": [
+  "single"
+ ],
+ "lane_error_rms": 0.0009329935447530808,
+ "lane_error_max": 0.0015697175635063132,
+ "wheel_tape_contacts": {
+  "outer": 0,
+  "divider": 0,
+  "divider_outside_commanded_change": 0
+ },
+ "tape_contact_detail": {
+  "outer_right": {
+   "kind": "outer",
+   "events": 0,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 0
+  },
+  "outer_left": {
+   "kind": "outer",
+   "events": 0,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 0
+  }
+ },
+ "footprint_outer_tape_contact_events": 0,
+ "footprint_max_intrusion_into_outer_tape_m": 0.0,
+ "footprint_left_road": false,
+ "collisions": 0,
+ "min_obstacle_clearance_m": {},
+ "first_range_below_detect_range": {},
+ "events": [
+  {
+   "event": "FINISHED",
+   "sim_t": 27.201,
+   "truth_x": 9.717782884772875,
+   "truth_y": 0.0015436044493252002,
+   "truth_nose_x": 10.008682872196744,
+   "odom_x": 10.0041,
+   "range_left": null,
+   "range_right": null,
+   "from_lane": null,
+   "to_lane": null,
+   "reason": null
+  }
+ ],
+ "final_x": 9.751500247825199,
+ "scoring_notes": [
+  "Wheel/tape contact = tyre contact patch overlapping a tape strip; one event per onset.",
+  "Divider contacts during a commanded lane change are logged separately; whether they count as brief 7.2 \"touched the tape\" points is a TA decision (crossing is unavoidable).",
+  "Finish time = nose crossing x=0 to nose crossing x=L (truth)."
+ ],
+ "label": "task1 cad",
+ "debug_images": {
+  "search": "evidence/estimation_fix/runs/fix_t1_demo_s0/debug_search.png",
+  "follow": "evidence/estimation_fix/runs/fix_t1_demo_s0/debug_follow.png"
+ }
+}

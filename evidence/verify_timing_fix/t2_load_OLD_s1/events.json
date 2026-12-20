@@ -1,0 +1,151 @@
+[
+ {
+  "event": "START",
+  "t": 0.5800000000000001,
+  "odom_x": 0.0,
+  "lane": 0,
+  "y": 0.0,
+  "psi": -0.0,
+  "frames": 10,
+  "truth_x": -0.29090000000000216,
+  "truth_y": -0.3,
+  "truth_nose_x": -2.1649348980190553e-15,
+  "sim_t": 0.5870000000000001
+ },
+ {
+  "event": "OBSTACLE_DETECTED",
+  "t": 6.969,
+  "odom_x": 2.7465,
+  "lane": 0,
+  "range_left": 1.149,
+  "range_right": 1.134,
+  "obstacle_x_est": 3.863,
+  "truth_x": 2.4643653274134087,
+  "truth_y": -0.3011971498095157,
+  "truth_nose_x": 2.755265325939003,
+  "sim_t": 6.974
+ },
+ {
+  "event": "LANE_CHANGE_START",
+  "t": 6.969,
+  "odom_x": 2.7465,
+  "lane": 0,
+  "from_lane": 0,
+  "to_lane": 1,
+  "range_left": 1.149,
+  "range_right": 1.134,
+  "truth_x": 2.4643653274134087,
+  "truth_y": -0.3011971498095157,
+  "truth_nose_x": 2.755265325939003,
+  "sim_t": 6.974
+ },
+ {
+  "event": "LANE_CHANGE_DONE",
+  "t": 10.22,
+  "odom_x": 3.85,
+  "lane": 1,
+  "truth_x": 3.507111572733805,
+  "truth_y": 0.35235386600145774,
+  "truth_nose_x": 3.785354149476605,
+  "sim_t": 10.222000000000001
+ },
+ {
+  "event": "LANE_ACQUIRED",
+  "t": 10.262,
+  "odom_x": 3.8649,
+  "lane": 1,
+  "lane_name": 1,
+  "truth_x": 3.522452751079237,
+  "truth_y": 0.34744593515761396,
+  "truth_nose_x": 3.7973506490720035,
+  "sim_t": 10.266
+ },
+ {
+  "event": "ARMED",
+  "t": 10.88,
+  "odom_x": 4.1202,
+  "lane": 1,
+  "truth_x": 3.7840597417902675,
+  "truth_y": 0.2848903184199577,
+  "truth_nose_x": 4.074790373102991,
+  "sim_t": 10.881
+ },
+ {
+  "event": "OBSTACLE_DETECTED",
+  "t": 16.924,
+  "odom_x": 6.856,
+  "lane": 1,
+  "range_left": 1.098,
+  "range_right": 1.098,
+  "obstacle_x_est": 7.936,
+  "truth_x": 6.50803477345326,
+  "truth_y": 0.30094495745456173,
+  "truth_nose_x": 6.798934762906672,
+  "sim_t": 16.924
+ },
+ {
+  "event": "LANE_CHANGE_START",
+  "t": 16.924,
+  "odom_x": 6.856,
+  "lane": 1,
+  "from_lane": 1,
+  "to_lane": 0,
+  "range_left": 1.098,
+  "range_right": 1.098,
+  "truth_x": 6.50803477345326,
+  "truth_y": 0.30094495745456173,
+  "truth_nose_x": 6.798934762906672,
+  "sim_t": 16.924
+ },
+ {
+  "event": "LANE_CHANGE_DONE",
+  "t": 20.222,
+  "odom_x": 7.957,
+  "lane": 0,
+  "truth_x": 7.585438411494462,
+  "truth_y": -0.3253707048626135,
+  "truth_nose_x": 7.86985496949034,
+  "sim_t": 20.225
+ },
+ {
+  "event": "LANE_ACQUIRED",
+  "t": 20.268,
+  "odom_x": 7.9749,
+  "lane": 0,
+  "lane_name": 0,
+  "truth_x": 7.60110078644233,
+  "truth_y": -0.32203493922302,
+  "truth_nose_x": 7.8860144335446485,
+  "sim_t": 20.268
+ },
+ {
+  "event": "ARMED",
+  "t": 20.821,
+  "odom_x": 8.2288,
+  "lane": 0,
+  "truth_x": 7.848863985982301,
+  "truth_y": -0.29832977969754665,
+  "truth_nose_x": 8.139739356652623,
+  "sim_t": 20.832
+ },
+ {
+  "event": "FINISHED",
+  "t": 25.28,
+  "odom_x": 10.0051,
+  "lane": 0,
+  "truth_x": 9.625904205186485,
+  "truth_y": -0.300430461916401,
+  "truth_nose_x": 9.916804184447463,
+  "sim_t": 25.282
+ },
+ {
+  "event": "STOPPED",
+  "t": 25.541,
+  "odom_x": 10.0386,
+  "lane": 0,
+  "truth_x": 9.659689682901348,
+  "truth_y": -0.30044262313468995,
+  "truth_nose_x": 9.950589677414106,
+  "sim_t": 25.557000000000002
+ }
+]

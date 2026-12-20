@@ -1,0 +1,32 @@
+== topic rates (sim time) ==
+/clock average rate: 998.359
+/camera/image_raw average rate: 19.988
+/camera/camera_info average rate: 20.011
+/imu/data average rate: 100.013
+/joint_states average rate: 997.872
+/ultrasonic/left average rate: 14.983
+/ultrasonic/right average rate: 15.005
+/odom average rate: 42.313
+/lane/estimate average rate: 20.069
+/obstacle/evidence average rate: 19.962
+== range message ==
+  frame_id: ultrasonic_left_link
+radiation_type: 0
+field_of_view: 0.41999998688697815
+min_range: 0.019999999552965164
+max_range: 2.0
+range: .inf
+== TF chain ==
+base_footprint->base_link: - Translation: [0.000, 0.000, 0.032]
+base_footprint->camera_optical_frame: - Translation: [0.120, 0.000, 0.300]
+base_footprint->imu_link: - Translation: [0.000, 0.000, 0.072]
+base_footprint->ultrasonic_left_link: - Translation: [0.210, 0.060, 0.050]
+base_footprint->ultrasonic_right_link: - Translation: [0.210, -0.060, 0.050]
+base_footprint->left_wheel: - Translation: [0.000, 0.100, 0.032]
+odom->base_footprint: - Translation: [-0.000, 0.000, 0.000]
+== motion ==
+start:   odom x=-0.000 y=+0.000 yaw=+0.0 | truth x=-0.210 y=-0.200 yaw=-0.0
+forward 0.3 m/s ~2 s: odom x=+0.360 y=-0.000 yaw=+0.0 | truth x=+0.150 y=-0.200 yaw=-0.0
+turn +0.8 rad/s ~2 s (CCW): odom x=+0.360 y=-0.000 yaw=+73.7 | truth x=+0.150 y=-0.200 yaw=+73.2
+stop (cmd timeout) +1 s: odom x=+0.360 y=-0.000 yaw=+73.7 | truth x=+0.150 y=-0.200 yaw=+73.2
+stop +2 s: odom x=+0.360 y=-0.000 yaw=+73.7 | truth x=+0.150 y=-0.200 yaw=+73.2

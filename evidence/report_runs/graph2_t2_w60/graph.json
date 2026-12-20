@@ -1,0 +1,788 @@
+{
+ "captured_at": "2026-12-20T18:24:34+0200",
+ "nodes": [
+  "/base_driver",
+  "/behavior",
+  "/gz_bridge",
+  "/lane_detector",
+  "/obstacle_detector",
+  "/robot_state_publisher",
+  "/ultrasonic_sim"
+ ],
+ "topics": {
+  "/behavior/estimate": {
+   "type": [
+    "std_msgs/msg/String"
+   ],
+   "publishers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/behavior/events": {
+   "type": [
+    "std_msgs/msg/String"
+   ],
+   "publishers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/behavior/markers": {
+   "type": [
+    "visualization_msgs/msg/MarkerArray"
+   ],
+   "publishers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/behavior/planned_path": {
+   "type": [
+    "nav_msgs/msg/Path"
+   ],
+   "publishers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/behavior/reference": {
+   "type": [
+    "geometry_msgs/msg/PointStamped"
+   ],
+   "publishers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/behavior/road_pose": {
+   "type": [
+    "geometry_msgs/msg/PoseWithCovarianceStamped"
+   ],
+   "publishers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/behavior/state": {
+   "type": [
+    "std_msgs/msg/String"
+   ],
+   "publishers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/camera/camera_info": {
+   "type": [
+    "sensor_msgs/msg/CameraInfo"
+   ],
+   "publishers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "lane_detector",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/camera/image_raw": {
+   "type": [
+    "sensor_msgs/msg/Image"
+   ],
+   "publishers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "lane_detector",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/clock": {
+   "type": [
+    "rosgraph_msgs/msg/Clock"
+   ],
+   "publishers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "robot_state_publisher",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "ultrasonic_sim",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "base_driver",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "lane_detector",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "obstacle_detector",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "behavior",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/cmd_vel": {
+   "type": [
+    "geometry_msgs/msg/Twist"
+   ],
+   "publishers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "base_driver",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/imu/data": {
+   "type": [
+    "sensor_msgs/msg/Imu"
+   ],
+   "publishers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "base_driver",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "behavior",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/joint_states": {
+   "type": [
+    "sensor_msgs/msg/JointState"
+   ],
+   "publishers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "robot_state_publisher",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "base_driver",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/lane/debug_image": {
+   "type": [
+    "sensor_msgs/msg/Image"
+   ],
+   "publishers": [
+    {
+     "node": "lane_detector",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/lane/estimate": {
+   "type": [
+    "amr_interfaces/msg/LaneEstimate"
+   ],
+   "publishers": [
+    {
+     "node": "lane_detector",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/obstacle/evidence": {
+   "type": [
+    "amr_interfaces/msg/ObstacleEvidence"
+   ],
+   "publishers": [
+    {
+     "node": "obstacle_detector",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/odom": {
+   "type": [
+    "nav_msgs/msg/Odometry"
+   ],
+   "publishers": [
+    {
+     "node": "base_driver",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/parameter_events": {
+   "type": [
+    "rcl_interfaces/msg/ParameterEvent"
+   ],
+   "publishers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "robot_state_publisher",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "ultrasonic_sim",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "base_driver",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "lane_detector",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "obstacle_detector",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "report_introspect",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "robot_state_publisher",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "robot_state_publisher",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/robot_description": {
+   "type": [
+    "std_msgs/msg/String"
+   ],
+   "publishers": [
+    {
+     "node": "robot_state_publisher",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/rosout": {
+   "type": [
+    "rcl_interfaces/msg/Log"
+   ],
+   "publishers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "robot_state_publisher",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "ultrasonic_sim",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "base_driver",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "lane_detector",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "obstacle_detector",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "behavior",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "report_introspect",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": []
+  },
+  "/sim/ground_truth/odom": {
+   "type": [
+    "nav_msgs/msg/Odometry"
+   ],
+   "publishers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "ultrasonic_sim",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/tf": {
+   "type": [
+    "tf2_msgs/msg/TFMessage"
+   ],
+   "publishers": [
+    {
+     "node": "robot_state_publisher",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    },
+    {
+     "node": "base_driver",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "lane_detector",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/tf_static": {
+   "type": [
+    "tf2_msgs/msg/TFMessage"
+   ],
+   "publishers": [
+    {
+     "node": "robot_state_publisher",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "lane_detector",
+     "reliability": "RELIABLE",
+     "durability": "TRANSIENT_LOCAL",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/ultrasonic/left": {
+   "type": [
+    "sensor_msgs/msg/Range"
+   ],
+   "publishers": [
+    {
+     "node": "ultrasonic_sim",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "obstacle_detector",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/ultrasonic/right": {
+   "type": [
+    "sensor_msgs/msg/Range"
+   ],
+   "publishers": [
+    {
+     "node": "ultrasonic_sim",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "obstacle_detector",
+     "reliability": "BEST_EFFORT",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/wheel_cmd/left": {
+   "type": [
+    "std_msgs/msg/Float64"
+   ],
+   "publishers": [
+    {
+     "node": "base_driver",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  },
+  "/wheel_cmd/right": {
+   "type": [
+    "std_msgs/msg/Float64"
+   ],
+   "publishers": [
+    {
+     "node": "base_driver",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ],
+   "subscribers": [
+    {
+     "node": "gz_bridge",
+     "reliability": "RELIABLE",
+     "durability": "VOLATILE",
+     "history": "UNKNOWN",
+     "depth": 0
+    }
+   ]
+  }
+ },
+ "params": {
+  "base_driver": {
+   "gyro_weight": 0.95,
+   "gyro_bias_alpha": 0.02,
+   "wheel_radius": 0.0321,
+   "wheel_separation": 0.3538,
+   "max_accel": 1.5,
+   "max_wheel_speed": 30.0,
+   "cmd_timeout": 0.5,
+   "encoder_sigma": 0.02,
+   "odom_rate": 50.0,
+   "use_sim_time": true
+  },
+  "lane_detector": {
+   "lane_width": 0.6,
+   "tape_width": 0.019,
+   "roi_x_near": 0.8,
+   "roi_x_far": 1.7,
+   "roi_y_half": 0.7,
+   "ipm_resolution": 0.005,
+   "dark_threshold": 90,
+   "dark_relative": 0.55,
+   "principal_point_shift": -0.5
+  },
+  "obstacle_detector": {
+   "detect_range": 1.2,
+   "consistency": 0.15,
+   "stale_timeout": 0.25,
+   "n_confirm": 3,
+   "n_release": 3,
+   "min_range": 0.02,
+   "rate": 20.0
+  },
+  "behavior": {
+   "lane_width": 0.6,
+   "num_lanes": 2,
+   "start_lane": 0,
+   "nose_x": 0.2909,
+   "sensor_x": 0.273,
+   "search": false,
+   "cruise_speed": 0.45,
+   "lane_change_speed": 0.4,
+   "lane_change_length": 1.1,
+   "k_heading": 4.0,
+   "k_lateral": 2.0,
+   "k_yaw_rate": 0.3,
+   "max_omega": 2.5,
+   "meas_gate": 0.12,
+   "min_conf": 0.5,
+   "emergency_range": 0.22,
+   "camera_timeout": 0.5,
+   "odom_timeout": 0.3,
+   "stale_grace": 0.3,
+   "ready_dwell": 0.5,
+   "rate": 50.0,
+   "auto_start": true
+  }
+ }
+}

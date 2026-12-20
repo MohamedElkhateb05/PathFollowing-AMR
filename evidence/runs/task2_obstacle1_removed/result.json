@@ -1,0 +1,77 @@
+{
+ "end": "finished",
+ "success": false,
+ "clean": false,
+ "finish_time": 22.98,
+ "lane_sequence": [
+  "right"
+ ],
+ "expected_lane_sequence": [
+  "right"
+ ],
+ "lane_error_rms": 0.004271086907028362,
+ "lane_error_max": 0.005560588667253924,
+ "wheel_tape_contacts": {
+  "outer": 2,
+  "divider": 0,
+  "divider_outside_commanded_change": 0
+ },
+ "tape_contact_detail": {
+  "outer_right": {
+   "kind": "outer",
+   "events": 2,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 2
+  },
+  "divider_1": {
+   "kind": "divider",
+   "events": 0,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 0
+  },
+  "outer_left": {
+   "kind": "outer",
+   "events": 0,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 0
+  }
+ },
+ "footprint_outer_tape_contact_events": 2,
+ "footprint_max_intrusion_into_outer_tape_m": 0.0161,
+ "footprint_left_road": true,
+ "collisions": 0,
+ "min_obstacle_clearance_m": {
+  "obstacle_2": 0.0523
+ },
+ "first_range_below_detect_range": {
+  "left": {
+   "t": 15.74,
+   "truth_x": 6.381592082535509
+  }
+ },
+ "events": [
+  {
+   "event": "FINISHED",
+   "sim_t": 23.82,
+   "truth_x": 9.717523346381146,
+   "truth_y": -0.20387504572376333,
+   "truth_nose_x": 10.008422211491915,
+   "odom_x": 10.0031,
+   "range_left": null,
+   "range_right": null,
+   "from_lane": null,
+   "to_lane": null,
+   "reason": null
+  }
+ ],
+ "final_x": 9.751233003970698,
+ "scoring_notes": [
+  "Wheel/tape contact = tyre contact patch overlapping a tape strip; one event per onset.",
+  "Divider contacts during a commanded lane change are logged separately; whether they count as brief 7.2 \"touched the tape\" points is a TA decision (crossing is unavoidable).",
+  "Finish time = nose crossing x=0 to nose crossing x=L (truth)."
+ ],
+ "label": "obstacle 1 removed",
+ "debug_images": {
+  "follow": "evidence/runs/task2_obstacle1_removed/debug_follow.png"
+ }
+}

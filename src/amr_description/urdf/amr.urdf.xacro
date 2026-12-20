@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<!--
+  MCT443s AMR description (ROS 2 Jazzy / Gazebo Harmonic).
+  variant:=proxy  width-compliant proxy (default for task demos, labelled PROXY)
+  variant:=cad    original SolidWorks meshes in a corrected, wheel-aligned frame (0.40 m wide)
+  Frames (REP-103/105): base_footprint (ground, below axle midpoint) -> base_link (axle midpoint)
+  Wheel joints: axis +y, positive rotation = forward motion for BOTH wheels.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="amr">
+  <xacro:arg name="variant" default="proxy"/>
+  <xacro:arg name="sim" default="true"/>
+  <xacro:property name="variant" value="$(arg variant)"/>
+  <xacro:property name="g" value="${xacro.load_yaml('$(find amr_description)/config/geometry_' + variant + '.yaml')}"/>
+  <xacro:property name="r" value="${g['wheel_radius']}"/>
+  <xacro:property name="ww" value="${g['wheel_width']}"/>
+  <xacro:property name="track" value="${g['wheel_separation']}"/>
+  <xacro:property name="ch" value="${g['chassis']}"/>
+  <xacro:property name="mesh_dir" value="file://$(find amr_description)/meshes"/>
+
+  <material name="proxy_blue"><color rgba="0.20 0.45 0.80 1"/></material>
+  <material name="cad_white"><color rgba="1 1 1 1"/></material>
+  <material name="wheel_grey"><color rgba="0.06 0.06 0.06 1"/></material>  <!-- rubber tyre -->
+  <material name="black_acrylic"><color rgba="0.015 0.015 0.018 1"/></material>
+  <material name="camera_plastic"><color rgba="0.12 0.12 0.13 1"/></material>
+  <material name="pcb_blue"><color rgba="0.05 0.28 0.68 1"/></material>
+  <material name="aluminium"><color rgba="0.78 0.79 0.81 1"/></material>
+  <material name="steel"><color rgba="0.55 0.56 0.58 1"/></material>
+  <material name="chrome"><color rgba="0.88 0.88 0.9 1"/></material>
+  <material name="dark_plastic"><color rgba="0.18 0.18 0.19 1"/></material>
+  <material name="sensor_dark"><color rgba="0.1 0.1 0.1 1"/></material>
+
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/><child link="base_link"/>
+    <origin xyz="0 0 ${r}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- base_link carries the chassis inertia (CAD mass/COM; CAD tensor for variant cad) -->
+  <link name="base_link">
+    <xacro:if value="${variant == 'proxy'}">
+      <visual>
+        <origin xyz="${(ch['x_min']+ch['x_max'])/2} 0 ${ch['z_min']+ch['height']/2}"/>
+        <geometry><box size="${ch['x_max']-ch['x_min']} ${ch['width']} ${ch['height']}"/></geometry>
+        <material name="proxy_blue"/>
+      </visual>
+      <inertial>
+        <origin xyz="${ch['com'][0]} ${ch['com'][1]} ${ch['com'][2]}"/>
+        <mass value="${ch['mass']}"/>
+        <inertia ixx="0.0334" ixy="0" ixz="0" iyy="0.0327" iyz="0" izz="0.0602"/>
+      </inertial>
+    </xacro:if>
+    <collision>
+      <origin xyz="${(ch['x_min']+ch['x_max'])/2} 0 ${ch['z_min']+ch['height']/2}"/>
+      <geometry><box size="${ch['x_max']-ch['x_min']} ${ch['width']} ${ch['height']}"/></geometry>
+    </collision>
+  </link>
+
+  <xacro:if value="${variant == 'cad'}">
+    <!-- Original CAD chassis frame, kept for traceability; exported inertial unchanged -->
+    <link name="cad_chassis">
+      <!-- chassis.STL split into colour groups by tools/cad_split.py (same CAD frame) -->
+      <xacro:macro name="cad_part" params="part mat">
+        <visual name="${part}">
+          <geometry><mesh filename="${mesh_dir}/parts/${part}.STL"/></geometry>
+          <material name="${mat}"/>
+        </visual>
+      </xacro:macro>
+      <xacro:cad_part part="body" mat="black_acrylic"/>
+      <xacro:cad_part part="camera" mat="camera_plastic"/>
+      <xacro:cad_part part="ultrasonic_pcb" mat="pcb_blue"/>
+      <xacro:cad_part part="ultrasonic_transducer" mat="aluminium"/>
+      <xacro:cad_part part="drivetrain" mat="steel"/>
+      <xacro:cad_part part="caster_ball" mat="chrome"/>
+      <xacro:cad_part part="caster_housing" mat="dark_plastic"/>
+      <xacro:cad_part part="misc" mat="dark_plastic"/>
+      <inertial>
+        <origin xyz="0.508367739717217 0.0700493104757773 -0.15660868466255"/>
+        <mass value="3.60196778767373"/>
+        <inertia ixx="0.0334178608511423" ixy="0.000463547880910991" ixz="-0.00118315666297244"
+                 iyy="0.0326587660253866" iyz="0.00155662051353225" izz="0.0601565816527486"/>
+      </inertial>
+    </link>
+    <joint name="cad_chassis_joint" type="fixed">
+      <parent link="base_link"/><child link="cad_chassis"/>
+      <origin xyz="${' '.join(str(v) for v in g['cad_chassis_pose']['xyz'])}"
+              rpy="${' '.join(str(v) for v in g['cad_chassis_pose']['rpy'])}"/>
+    </joint>
+  </xacro:if>
+
+  <!-- Drive wheels: frame at tire centre, axis +y. CAD wheel STL re-posed (visual only). -->
+  <xacro:macro name="wheel" params="side sign">
+    <link name="${side}_wheel">
+      <visual>
+        <origin xyz="0 ${sign*0.00911} 0" rpy="-3.135305 -0.012897 1.117601"/>
+        <geometry><mesh filename="${mesh_dir}/${side}_wheel.STL"/></geometry>
+        <material name="wheel_grey"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${r}" length="${ww}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="${g['wheel_mass']}"/>
+        <inertia ixx="9.733e-06" ixy="0" ixz="0" iyy="1.7675e-05" iyz="0" izz="9.739e-06"/>
+      </inertial>
+    </link>
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/><child link="${side}_wheel"/>
+      <origin xyz="0 ${sign*track/2} 0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.0005" friction="0.0"/>
+    </joint>
+    <gazebo reference="${side}_wheel">
+      <mu1>1.2</mu1><mu2>1.2</mu2><kp>1e6</kp><kd>100</kd><minDepth>0.0005</minDepth>
+    </gazebo>
+  </xacro:macro>
+  <xacro:wheel side="left" sign="1"/>
+  <xacro:wheel side="right" sign="-1"/>
+
+  <!-- Front skid/caster: CAD skid bottom is 1.3 mm below the wheel plane; set coplanar. -->
+  <link name="caster">
+    <collision><geometry><sphere radius="${g['caster']['radius']}"/></geometry></collision>
+    <visual><geometry><sphere radius="${g['caster']['radius']}"/></geometry><material name="sensor_dark"/></visual>
+    <inertial><mass value="0.01"/><inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/></inertial>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/><child link="caster"/>
+    <origin xyz="${g['caster']['x']} 0 ${g['caster']['radius'] - r}"/>
+  </joint>
+  <gazebo reference="caster"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+
+  <!-- Camera (lane detection). camera_link: x forward; optical frame: z forward, x right. -->
+  <xacro:property name="cam" value="${g['camera']}"/>
+  <link name="camera_link">
+    <visual><geometry><box size="0.02 0.05 0.03"/></geometry><material name="sensor_dark"/></visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/><child link="camera_link"/>
+    <origin xyz="${cam['x']} ${cam['y']} ${cam['z'] - r}" rpy="0 ${cam['pitch']} 0"/>
+  </joint>
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/><child link="camera_optical_frame"/>
+    <origin rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/><child link="imu_link"/>
+    <origin xyz="${g['imu']['x']} ${g['imu']['y']} ${g['imu']['z'] - r}"/>
+  </joint>
+
+  <xacro:macro name="ultrasonic" params="side">
+    <xacro:property name="u" value="${g['ultrasonic'][side]}"/>
+    <link name="ultrasonic_${side}_link">
+      <visual><origin rpy="0 ${pi/2} 0"/><geometry><cylinder radius="0.008" length="0.012"/></geometry><material name="sensor_dark"/></visual>
+    </link>
+    <joint name="ultrasonic_${side}_joint" type="fixed">
+      <parent link="base_link"/><child link="ultrasonic_${side}_link"/>
+      <origin xyz="${u['x']} ${u['y']} ${u['z'] - r}" rpy="0 0 ${u['yaw']}"/>
+    </joint>
+  </xacro:macro>
+  <xacro:ultrasonic side="left"/>
+  <xacro:ultrasonic side="right"/>
+
+  <xacro:if value="$(arg sim)">
+    <xacro:include filename="$(find amr_description)/urdf/amr.gazebo.xacro"/>
+  </xacro:if>
+</robot>

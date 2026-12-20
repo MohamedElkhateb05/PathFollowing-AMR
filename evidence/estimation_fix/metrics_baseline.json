@@ -1,0 +1,202 @@
+[
+ {
+  "run": "base_t1_demo_s0",
+  "alignment": "header stamps",
+  "end": "finished",
+  "samples": 1120,
+  "lateral_rmse_mm": {
+   "corrected": 4.247391570456267,
+   "prior": 4.229398817685718,
+   "odometry": 6.2816108380088185
+  },
+  "lateral_mean_error_mm": 4.168910734331297,
+  "heading_rmse_deg": {
+   "corrected": 0.1609299748652339,
+   "prior": 0.16145709571855626,
+   "odometry": 0.21010481231437753
+  },
+  "final_longitudinal_error_mm": {
+   "corrected": 0.683177224891196,
+   "odometry": 0.42032704878636196,
+   "model_sd": 70.92191258573509
+  },
+  "within_2sd_lateral_pct": 10.267857142857142,
+  "mean_nees_y_psi": 9.943288214209447,
+  "lane_tracking_rms_mm": 3.3916840929819423
+ },
+ {
+  "run": "base_t1_fwd_s0",
+  "alignment": "header stamps",
+  "end": "finished",
+  "samples": 1110,
+  "lateral_rmse_mm": {
+   "corrected": 4.020334930756168,
+   "prior": 3.999134707193067,
+   "odometry": 5.907444973635885
+  },
+  "lateral_mean_error_mm": 3.994392710474832,
+  "heading_rmse_deg": {
+   "corrected": 0.15319747820650248,
+   "prior": 0.15335934469828838,
+   "odometry": 0.079288046571266
+  },
+  "final_longitudinal_error_mm": {
+   "corrected": 2.341560470698667,
+   "odometry": 2.322647611697093,
+   "model_sd": 70.9199127542825
+  },
+  "within_2sd_lateral_pct": 11.801801801801801,
+  "mean_nees_y_psi": 8.6550825472589,
+  "lane_tracking_rms_mm": 3.205444214549247
+ },
+ {
+  "run": "base_t1_fwd_s1",
+  "alignment": "header stamps",
+  "end": "finished",
+  "samples": 1128,
+  "lateral_rmse_mm": {
+   "corrected": 4.053784158387064,
+   "prior": 4.033287492789099,
+   "odometry": 6.730178692824015
+  },
+  "lateral_mean_error_mm": 4.038155965210734,
+  "heading_rmse_deg": {
+   "corrected": 0.1428385503875206,
+   "prior": 0.1427309748299345,
+   "odometry": 0.10732182945733629
+  },
+  "final_longitudinal_error_mm": {
+   "corrected": -0.761419853697376,
+   "odometry": -0.7940887552440046,
+   "model_sd": 70.91129979985773
+  },
+  "within_2sd_lateral_pct": 11.790780141843973,
+  "mean_nees_y_psi": 8.576925773203346,
+  "lane_tracking_rms_mm": 3.285577871566282
+ },
+ {
+  "run": "base_t1_fwd_s2",
+  "alignment": "header stamps",
+  "end": "finished",
+  "samples": 1107,
+  "lateral_rmse_mm": {
+   "corrected": 3.9664246804532395,
+   "prior": 3.9451312595446932,
+   "odometry": 2.0509003698002766
+  },
+  "lateral_mean_error_mm": 3.916300871955345,
+  "heading_rmse_deg": {
+   "corrected": 0.16452455128049825,
+   "prior": 0.16453711291210737,
+   "odometry": 0.03541803019541463
+  },
+  "final_longitudinal_error_mm": {
+   "corrected": -1.2034534024767396,
+   "odometry": -1.2235274982099753,
+   "model_sd": 70.91885805977414
+  },
+  "within_2sd_lateral_pct": 12.014453477868111,
+  "mean_nees_y_psi": 8.588467448430395,
+  "lane_tracking_rms_mm": 3.1658422437370906
+ },
+ {
+  "run": "base_t2_s0",
+  "alignment": "header stamps",
+  "end": "finished",
+  "samples": 1170,
+  "lateral_rmse_mm": {
+   "corrected": 4.8338856505818795,
+   "prior": 4.846250018586758,
+   "odometry": 9.730238599551726
+  },
+  "lateral_mean_error_mm": 4.100084909703382,
+  "heading_rmse_deg": {
+   "corrected": 0.4714229700833451,
+   "prior": 0.47298244126940053,
+   "odometry": 0.19848594028337466
+  },
+  "final_longitudinal_error_mm": {
+   "corrected": 24.772723044815592,
+   "odometry": 2.005890779372521,
+   "model_sd": 73.01312990058135
+  },
+  "within_2sd_lateral_pct": 33.07692307692307,
+  "mean_nees_y_psi": 6.855718085023623,
+  "lane_tracking_rms_mm": 3.4348554098932698
+ },
+ {
+  "run": "base_t2_s1",
+  "alignment": "header stamps",
+  "end": "finished",
+  "samples": 1168,
+  "lateral_rmse_mm": {
+   "corrected": 4.121230629171555,
+   "prior": 4.108049839109867,
+   "odometry": 20.673130088055334
+  },
+  "lateral_mean_error_mm": 3.8652820203949103,
+  "heading_rmse_deg": {
+   "corrected": 0.25235174017492296,
+   "prior": 0.2530105029565881,
+   "odometry": 0.29620847529231586
+  },
+  "final_longitudinal_error_mm": {
+   "corrected": 13.412814673532836,
+   "odometry": 6.943090252327977,
+   "model_sd": 73.0498395207736
+  },
+  "within_2sd_lateral_pct": 32.61986301369863,
+  "mean_nees_y_psi": 6.658793747838437,
+  "lane_tracking_rms_mm": 3.6044320327316712
+ },
+ {
+  "run": "base_t2_s2",
+  "alignment": "header stamps",
+  "end": "finished",
+  "samples": 1169,
+  "lateral_rmse_mm": {
+   "corrected": 4.452370113230456,
+   "prior": 4.436826569286779,
+   "odometry": 13.618013689717129
+  },
+  "lateral_mean_error_mm": 4.064564178578702,
+  "heading_rmse_deg": {
+   "corrected": 0.23908294552591225,
+   "prior": 0.2399299619049197,
+   "odometry": 0.20051218754659664
+  },
+  "final_longitudinal_error_mm": {
+   "corrected": 10.54102649897537,
+   "odometry": 0.8750506156918192,
+   "model_sd": 72.76937984347582
+  },
+  "within_2sd_lateral_pct": 32.42087254063302,
+  "mean_nees_y_psi": 6.852212104051698,
+  "lane_tracking_rms_mm": 3.7568420865100034
+ },
+ {
+  "run": "base_t2_w40_s0",
+  "alignment": "header stamps",
+  "end": "finished",
+  "samples": 1159,
+  "lateral_rmse_mm": {
+   "corrected": 5.337533976039041,
+   "prior": 5.3898591773562465,
+   "odometry": 45.0416215655563
+  },
+  "lateral_mean_error_mm": 3.582043798498455,
+  "heading_rmse_deg": {
+   "corrected": 1.0004982912159477,
+   "prior": 1.0007220175035045,
+   "odometry": 0.6371339596172281
+  },
+  "final_longitudinal_error_mm": {
+   "corrected": 24.954202508142842,
+   "odometry": 6.946494687909421,
+   "model_sd": 70.91555955077642
+  },
+  "within_2sd_lateral_pct": 28.731665228645387,
+  "mean_nees_y_psi": 8.798060607153774,
+  "lane_tracking_rms_mm": 3.750241689138817
+ }
+]

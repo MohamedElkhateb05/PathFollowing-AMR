@@ -1,0 +1,4 @@
+date: 2026-12-20T18:25:49+02:00  ROS_DOMAIN_ID=82 GZ_PARTITION=amr_report_82
+ros2 launch amr_bringup sim.launch.py evaluate:=true run_dir:=evidence/report_runs/bag_t2_w60_s1 task:=2 lane_width:=0.60 seed:=1
+ros2 bag record --use-sim-time -o evidence/report_runs/bag_t2_w60_s1/bag /clock /cmd_vel /wheel_cmd/left /wheel_cmd/right /joint_states /imu/data /odom /lane/estimate /obstacle/evidence /ultrasonic/left /ultrasonic/right /behavior/state /behavior/events /behavior/estimate /behavior/reference /sim/ground_truth/odom
+end: 2026-12-20T18:26:28+02:00

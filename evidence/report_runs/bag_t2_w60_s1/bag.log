@@ -1,0 +1,27 @@
+[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1797783949.350911504] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1797783949.350933501] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1797783949.353990285] [rosbag2_recorder]: Starting recording to 'evidence/report_runs/bag_t2_w60_s1/bag'
+[INFO] [1797783949.357104914] [rosbag2_recorder]: Listening for topics...
+[INFO] [1797783949.357119446] [rosbag2_recorder]: Recording...
+[INFO] [1797783949.357142740] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1797783949.357160643] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[INFO] [1797783954.503909585] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[INFO] [1797783954.519902724] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1797783954.523734772] [rosbag2_recorder]: Subscribed to topic '/obstacle/evidence'
+[INFO] [1797783954.526068550] [rosbag2_recorder]: Subscribed to topic '/ultrasonic/right'
+[INFO] [1797783954.527095411] [rosbag2_recorder]: Subscribed to topic '/wheel_cmd/left'
+[INFO] [1797783954.528154108] [rosbag2_recorder]: Subscribed to topic '/behavior/estimate'
+[INFO] [1797783954.528692806] [rosbag2_recorder]: Subscribed to topic '/behavior/events'
+[INFO] [1797783954.529217344] [rosbag2_recorder]: Subscribed to topic '/behavior/state'
+[INFO] [1797783954.530035891] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1797783954.530626351] [rosbag2_recorder]: Subscribed to topic '/sim/ground_truth/odom'
+[INFO] [1797783954.531160202] [rosbag2_recorder]: Subscribed to topic '/wheel_cmd/right'
+[INFO] [1797783954.532454557] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1797783954.533948393] [rosbag2_recorder]: Subscribed to topic '/behavior/reference'
+[INFO] [1797783954.535274408] [rosbag2_recorder]: Subscribed to topic '/imu/data'
+[INFO] [1797783954.536717913] [rosbag2_recorder]: Subscribed to topic '/joint_states'
+[INFO] [1797783954.539436015] [rosbag2_recorder]: Subscribed to topic '/lane/estimate'
+[INFO] [1797783954.540331472] [rosbag2_recorder]: Subscribed to topic '/ultrasonic/left'
+[INFO] [1797783954.540352260] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1797783954.540355247] [rosbag2_recorder]: Topics discovery stopped.

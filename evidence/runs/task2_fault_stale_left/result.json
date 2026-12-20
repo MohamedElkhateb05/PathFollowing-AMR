@@ -1,0 +1,80 @@
+{
+ "end": "safe_stop",
+ "success": false,
+ "clean": false,
+ "finish_time": null,
+ "lane_sequence": [
+  "right"
+ ],
+ "expected_lane_sequence": [
+  "right",
+  "left",
+  "right"
+ ],
+ "lane_error_rms": 0.004504770566177775,
+ "lane_error_max": 0.005535958258551799,
+ "wheel_tape_contacts": {
+  "outer": 1,
+  "divider": 0,
+  "divider_outside_commanded_change": 0
+ },
+ "tape_contact_detail": {
+  "outer_right": {
+   "kind": "outer",
+   "events": 1,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 1
+  },
+  "divider_1": {
+   "kind": "divider",
+   "events": 0,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 0
+  },
+  "outer_left": {
+   "kind": "outer",
+   "events": 0,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 0
+  }
+ },
+ "footprint_outer_tape_contact_events": 2,
+ "footprint_max_intrusion_into_outer_tape_m": 0.0164,
+ "footprint_left_road": true,
+ "collisions": 0,
+ "min_obstacle_clearance_m": {
+  "obstacle_1": 1.1841,
+  "obstacle_2": 5.1844
+ },
+ "first_range_below_detect_range": {
+  "right": {
+   "t": 7.04,
+   "truth_x": 2.3750149069880115
+  }
+ },
+ "events": [
+  {
+   "event": "SAFE_STOP",
+   "sim_t": 6.640000000000001,
+   "truth_x": 2.2850788375728905,
+   "truth_y": -0.20427362950622122,
+   "truth_nose_x": 2.5759788268343247,
+   "odom_x": 2.5677,
+   "range_left": null,
+   "range_right": null,
+   "from_lane": null,
+   "to_lane": null,
+   "reason": "ultrasonic_stale_left"
+  }
+ ],
+ "final_x": 2.3750149069880115,
+ "scoring_notes": [
+  "Wheel/tape contact = tyre contact patch overlapping a tape strip; one event per onset.",
+  "Divider contacts during a commanded lane change are logged separately; whether they count as brief 7.2 \"touched the tape\" points is a TA decision (crossing is unavoidable).",
+  "Finish time = nose crossing x=0 to nose crossing x=L (truth)."
+ ],
+ "label": "left ultrasonic silent after x=2",
+ "debug_images": {
+  "follow": "evidence/runs/task2_fault_stale_left/debug_follow.png"
+ }
+}

@@ -1,0 +1,41 @@
+# Autonomy parameters shared by sim and hardware. Geometry-dependent values (wheel radius,
+# track, nose/sensor offsets) are injected by the launch files from amr_description/config.
+base_driver:
+  ros__parameters:
+    max_wheel_speed: 30.0      # rad/s
+    max_accel: 1.5             # m/s^2 at the rim
+    cmd_timeout: 0.5
+    gyro_weight: 0.95          # heading increment = 0.95 gyro + 0.05 encoders
+lane_detector:
+  ros__parameters:
+    lane_width: 0.40
+    tape_width: 0.019
+    roi_x_near: 0.30
+    roi_x_far: 1.20
+    roi_y_half: 0.70
+    ipm_resolution: 0.005
+    dark_threshold: 90
+    dark_relative: 0.55
+obstacle_detector:
+  ros__parameters:
+    detect_range: 1.20         # see README "Ultrasonic attribution" for the bound
+    consistency: 0.15
+    stale_timeout: 0.25
+    n_confirm: 3
+    n_release: 3
+behavior:
+  ros__parameters:
+    lane_width: 0.40
+    finish_distance: 10.0
+    cruise_speed: 0.45
+    lane_change_speed: 0.40
+    lane_change_length: 1.1
+    k_heading: 4.0
+    k_lateral: 2.0
+    k_yaw_rate: 0.3
+    max_omega: 2.5
+    emergency_range: 0.22
+    maneuver_block_range: 0.45
+    maneuver_block_heading: 0.12
+    lost_distance: 0.6
+    acquire_tol: 0.06

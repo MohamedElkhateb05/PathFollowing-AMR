@@ -1,0 +1,22 @@
+# CAD geometry: original SolidWorks export re-expressed in a wheel-aligned REP-103
+# frame (tools/cad_frames.py). NOT width compliant: 0.400 m overall (brief max 0.30 m).
+variant: cad
+wheel_radius: 0.0321
+wheel_width: 0.026
+wheel_separation: 0.3538    # tire centres (+-0.1769)
+wheel_mass: 0.023096
+chassis: {x_min: -0.0858, x_max: 0.2909, width: 0.400, z_min: 0.000, height: 0.228, mass: 3.602, com: [0.0916, 0.0, 0.0928]}
+caster: {x: 0.174, radius: 0.012}
+footprint: {x_min: -0.0858, x_max: 0.2909, half_width: 0.200}
+cad_chassis_pose: {xyz: [0.25124, 0.48510, 0.25642], rpy: [-0.006281, 0.012897, -2.023999]}
+cad_wheel_rpy: [-3.135305, -0.012897, 1.117601]   # wheel STL frame in aligned wheel frame
+cad_wheel_mesh_offset: 0.00911                     # joint (shaft end) -> tire centre, outward
+camera: {x: 0.266, y: -0.0075, z: 0.247, pitch: 0.0, hfov: 1.30, width: 320, height: 240, rate: 20.0,
+         roi_x_near: 0.80, roi_x_far: 1.70}   # = CAD webcam: lens face x 0.264, centre y -0.0075, 0.247 m high, facing straight ahead
+imu: {x: 0.0, y: 0.0, z: 0.072, rate: 100.0}
+ultrasonic:                 # = CAD HC-SR04 transducer pairs (cad_split.py), 0.161 m high
+  left:  {x: 0.273, y: 0.051, z: 0.161, yaw: 0.0}
+  right: {x: 0.273, y: -0.061, z: 0.161, yaw: 0.0}
+  fov: 0.42
+  min_range: 0.02
+  max_range: 2.0

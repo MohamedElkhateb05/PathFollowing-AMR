@@ -1,0 +1,54 @@
+[
+ {
+  "event": "START",
+  "t": 0.64,
+  "odom_x": 0.0,
+  "lane": 0,
+  "y": 0.0001,
+  "psi": -0.0001,
+  "frames": 10,
+  "truth_x": -0.29090000000000216,
+  "truth_y": -0.3,
+  "truth_nose_x": -2.1649348980190553e-15,
+  "sim_t": 0.642
+ },
+ {
+  "event": "OBSTACLE_DETECTED",
+  "t": 7.0600000000000005,
+  "odom_x": 2.7646,
+  "lane": 0,
+  "range_left": 1.125,
+  "range_right": 1.08,
+  "obstacle_x_est": 3.827,
+  "truth_x": 2.4819494888077998,
+  "truth_y": -0.30128488061955755,
+  "truth_nose_x": 2.7728494844152345,
+  "sim_t": 7.071000000000001
+ },
+ {
+  "event": "LANE_CHANGE_START",
+  "t": 7.0600000000000005,
+  "odom_x": 2.7646,
+  "lane": 0,
+  "from_lane": 0,
+  "to_lane": 1,
+  "range_left": 1.125,
+  "range_right": 1.08,
+  "truth_x": 2.4819494888077998,
+  "truth_y": -0.30128488061955755,
+  "truth_nose_x": 2.7728494844152345,
+  "sim_t": 7.071000000000001
+ },
+ {
+  "event": "SAFE_STOP",
+  "t": 8.020000000000001,
+  "odom_x": 3.122,
+  "lane": 0,
+  "reason": "target_lane_blocked_during_change",
+  "range": 0.438,
+  "truth_x": 2.836513270518993,
+  "truth_y": -0.1736993353002194,
+  "truth_nose_x": 3.0504147823824477,
+  "sim_t": 8.022
+ }
+]

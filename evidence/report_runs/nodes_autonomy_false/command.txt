@@ -1,0 +1,1 @@
+ROS_DOMAIN_ID=75 ros2 launch amr_bringup sim.launch.py task:=2 autonomy:=false run_dir:=evidence/report_runs/nodes_autonomy_false (2026-12-20T18:20:07+02:00)

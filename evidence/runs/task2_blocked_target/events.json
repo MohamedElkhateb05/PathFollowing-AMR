@@ -1,0 +1,52 @@
+[
+ {
+  "event": "START",
+  "t": 0.66,
+  "odom_x": 0.0,
+  "lane": 0,
+  "y": 0.0043,
+  "psi": -0.0013,
+  "truth_x": -0.29090000000000216,
+  "truth_y": -0.2,
+  "truth_nose_x": -2.1649348980190553e-15,
+  "sim_t": 0.66
+ },
+ {
+  "event": "SIDE_OBJECT",
+  "t": 5.760000000000001,
+  "odom_x": 2.1704,
+  "lane": 0,
+  "lane_name": 1,
+  "obstacle_x_est": 3.28,
+  "range": 1.128,
+  "truth_x": 1.8881807151350423,
+  "truth_y": -0.2044766610978214,
+  "truth_nose_x": 2.1790806986285585,
+  "sim_t": 5.760000000000001
+ },
+ {
+  "event": "OBSTACLE_DETECTED",
+  "t": 7.16,
+  "odom_x": 2.8016,
+  "lane": 0,
+  "range_left": 1.08,
+  "range_right": 1.101,
+  "obstacle_x_est": 3.864,
+  "truth_x": 2.5194173733261755,
+  "truth_y": -0.20427253718567828,
+  "truth_nose_x": 2.8103173705806572,
+  "sim_t": 7.16
+ },
+ {
+  "event": "SAFE_STOP",
+  "t": 7.16,
+  "odom_x": 2.8016,
+  "lane": 0,
+  "reason": "target_lane_blocked",
+  "at": 3.28,
+  "truth_x": 2.5194173733261755,
+  "truth_y": -0.20427253718567828,
+  "truth_nose_x": 2.8103173705806572,
+  "sim_t": 7.16
+ }
+]

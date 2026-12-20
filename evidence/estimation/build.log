@@ -1,0 +1,12 @@
+Starting >>> amr_interfaces
+Starting >>> amr_description
+Starting >>> amr_sim
+Finished <<< amr_description [0.23s]
+Finished <<< amr_interfaces [0.40s]
+Starting >>> amr_autonomy
+Finished <<< amr_sim [1.06s]
+Finished <<< amr_autonomy [1.10s]
+Starting >>> amr_bringup
+Finished <<< amr_bringup [1.34s]
+
+Summary: 5 packages finished [3.01s]

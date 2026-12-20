@@ -1,0 +1,33 @@
+/behavior
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /imu/data: sensor_msgs/msg/Imu
+    /lane/estimate: amr_interfaces/msg/LaneEstimate
+    /obstacle/evidence: amr_interfaces/msg/ObstacleEvidence
+    /odom: nav_msgs/msg/Odometry
+  Publishers:
+    /behavior/estimate: std_msgs/msg/String
+    /behavior/events: std_msgs/msg/String
+    /behavior/markers: visualization_msgs/msg/MarkerArray
+    /behavior/planned_path: nav_msgs/msg/Path
+    /behavior/reference: geometry_msgs/msg/PointStamped
+    /behavior/road_pose: geometry_msgs/msg/PoseWithCovarianceStamped
+    /behavior/state: std_msgs/msg/String
+    /cmd_vel: geometry_msgs/msg/Twist
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /behavior/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /behavior/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /behavior/get_parameters: rcl_interfaces/srv/GetParameters
+    /behavior/get_type_description: type_description_interfaces/srv/GetTypeDescription
+    /behavior/list_parameters: rcl_interfaces/srv/ListParameters
+    /behavior/set_parameters: rcl_interfaces/srv/SetParameters
+    /behavior/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+    /behavior/start: std_srvs/srv/Trigger
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

@@ -1,0 +1,116 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: odom
+    Background Color: 48; 48; 48
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.4
+      Plane Cell Count: 30
+      Reference Frame: odom
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Frames:
+        All Enabled: false
+        odom:
+          Value: true
+        base_footprint:
+          Value: true
+        base_link:
+          Value: true
+        caster:
+          Value: true
+        left_wheel:
+          Value: true
+        right_wheel:
+          Value: true
+        camera_link:
+          Value: true
+        camera_optical_frame:
+          Value: true
+        imu_link:
+          Value: true
+        ultrasonic_left_link:
+          Value: true
+        ultrasonic_right_link:
+          Value: true
+        cad_chassis:
+          Value: false
+      Enabled: true
+      Show Names: false
+      Marker Scale: 0.3
+      Value: true
+    - Class: rviz_default_plugins/Range
+      Name: UltrasonicLeft
+      Enabled: true
+      Topic:
+        Value: /ultrasonic/left
+        Reliability Policy: Best Effort
+      Color: 255; 170; 0
+      Value: true
+    - Class: rviz_default_plugins/Range
+      Name: UltrasonicRight
+      Enabled: true
+      Topic:
+        Value: /ultrasonic/right
+        Reliability Policy: Best Effort
+      Color: 0; 170; 255
+      Value: true
+    - Class: rviz_default_plugins/Odometry
+      Name: Odometry
+      Enabled: true
+      Topic:
+        Value: /odom
+      Keep: 200
+      Shape:
+        Value: Arrow
+        Shaft Length: 0.1
+        Head Length: 0.04
+        Shaft Radius: 0.01
+        Head Radius: 0.02
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Name: PlannedPath
+      Enabled: true
+      Topic:
+        Value: /behavior/planned_path
+      Color: 25; 255; 0
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: WorldModel
+      Enabled: true
+      Topic:
+        Value: /behavior/markers
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Name: LaneDebug
+      Enabled: true
+      Topic:
+        Value: /lane/debug_image
+        Reliability Policy: Best Effort
+      Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/ThirdPersonFollower
+      Target Frame: base_footprint
+      Distance: 2.5
+      Pitch: 0.75
+      Yaw: 3.14
+      Value: ThirdPersonFollower (rviz_default_plugins)
+Window Geometry:
+  Width: 1400
+  Height: 900

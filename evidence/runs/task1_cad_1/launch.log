@@ -1,0 +1,83 @@
+[INFO] [launch]: All log files can be found below ~/.ros/log/2026-12-16-21-24-23-732687-MSI-11253
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz_sim-1]: process started with pid [11256]
+[INFO] [parameter_bridge-2]: process started with pid [11257]
+[INFO] [robot_state_publisher-3]: process started with pid [11258]
+[INFO] [create-4]: process started with pid [11259]
+[INFO] [ultrasonic_sim-5]: process started with pid [11260]
+[INFO] [base_driver-6]: process started with pid [11303]
+[INFO] [lane_detector-7]: process started with pid [11304]
+[INFO] [obstacle_detector-8]: process started with pid [11305]
+[INFO] [behavior-9]: process started with pid [11309]
+[INFO] [evaluator-10]: process started with pid [11310]
+[robot_state_publisher-3] [INFO] [1797449063.853467813] [robot_state_publisher]: Robot initialized
+[create-4] [INFO] [1797449063.883509586] [ros_gz_sim]: Requesting list of world names.
+[create-4] [INFO] [1797449064.277049071] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[base_driver-6] [INFO] [1797449064.279723928] [base_driver]: base_driver r=0.0321 b=0.3538 output_enabled=True
+[create-4] [INFO] [1797449064.288709940] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-4]: process has finished cleanly [pid 11259]
+[parameter_bridge-2] [INFO] [1797449064.896057479] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449064.897531871] [gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449064.899827050] [gz_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449064.900851533] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/image_raw (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449064.901692044] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449064.902616482] [gz_bridge]: Creating ROS->GZ Bridge: [/wheel_cmd/left (std_msgs/msg/Float64) -> /wheel_cmd/left (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449064.903757100] [gz_bridge]: Creating ROS->GZ Bridge: [/wheel_cmd/right (std_msgs/msg/Float64) -> /wheel_cmd/right (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449064.904388017] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/ground_truth/odom (gz.msgs.Odometry) -> /sim/ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="amr"]/link[@name="base_footprint"]/sensor[@name="lane_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="amr"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[parameter_bridge-2] [INFO] [1797449066.579741542] [gz_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[lane_detector-7] [INFO] [1797449066.589254230] [lane_detector]: IPM ready: camera at 0.266,-0.007,0.247
+[behavior-9] [INFO] [1797449067.232643293] [behavior]: EVENT START {"event": "START", "t": 0.66, "odom_x": 0.0, "lane": 0, "y": 0.0043, "psi": -0.0013}
+[behavior-9] [INFO] [1797449090.405217440] [behavior]: EVENT FINISHED {"event": "FINISHED", "t": 23.84, "odom_x": 10.0049, "lane": 0}
+[behavior-9] [INFO] [1797449090.665497755] [behavior]: EVENT STOPPED {"event": "STOPPED", "t": 24.1, "odom_x": 10.0436, "lane": 0}
+[evaluator-10] [INFO] [1797449091.456921845] [evaluator]: RESULT {"success": false, "clean": false, "end": "finished", "finish_time": 23.0, "wheel_tape_contacts": {"outer": 1, "divider": 0, "divider_outside_commanded_change": 0}, "collisions": 0}
+[INFO] [evaluator-10]: process has finished cleanly [pid 11310]
+[INFO] [behavior-9]: sending signal 'SIGINT' to process[behavior-9]
+[INFO] [obstacle_detector-8]: sending signal 'SIGINT' to process[obstacle_detector-8]
+[INFO] [lane_detector-7]: sending signal 'SIGINT' to process[lane_detector-7]
+[INFO] [base_driver-6]: sending signal 'SIGINT' to process[base_driver-6]
+[INFO] [ultrasonic_sim-5]: sending signal 'SIGINT' to process[ultrasonic_sim-5]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gz_sim-1]: sending signal 'SIGINT' to process[gz_sim-1]
+[robot_state_publisher-3] [INFO] [1797449091.622782037] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1797449091.628536540] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[obstacle_detector-8] Exception ignored in: <function Future.__del__ at 0x778d3106ede0>
+[obstacle_detector-8] Traceback (most recent call last):
+[obstacle_detector-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 55, in __del__
+[obstacle_detector-8]     def __del__(self):
+[obstacle_detector-8] 
+[obstacle_detector-8] KeyboardInterrupt: 
+[obstacle_detector-8] Traceback (most recent call last):
+[obstacle_detector-8]   File "install/amr_autonomy/lib/amr_autonomy/obstacle_detector", line 33, in <module>
+[obstacle_detector-8]     sys.exit(load_entry_point('amr-autonomy', 'console_scripts', 'obstacle_detector')())
+[obstacle_detector-8]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[obstacle_detector-8]   File "build/amr_autonomy/amr_autonomy/obstacle_detector.py", line 101, in main
+[obstacle_detector-8]     rclpy.spin(node)
+[obstacle_detector-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[obstacle_detector-8]     executor.spin_once()
+[obstacle_detector-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[obstacle_detector-8]     self._spin_once_impl(timeout_sec)
+[obstacle_detector-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[obstacle_detector-8]     handler, entity, node = self.wait_for_ready_callbacks(
+[obstacle_detector-8]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[obstacle_detector-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[obstacle_detector-8]     return next(self._cb_iter)
+[obstacle_detector-8]            ^^^^^^^^^^^^^^^^^^^
+[obstacle_detector-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[obstacle_detector-8]     wait_set = _rclpy.WaitSet(
+[obstacle_detector-8]                ^^^^^^^^^^^^^^^
+[obstacle_detector-8] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 11257]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 11258]
+[INFO] [ultrasonic_sim-5]: process has finished cleanly [pid 11260]
+[INFO] [base_driver-6]: process has finished cleanly [pid 11303]
+[INFO] [behavior-9]: process has finished cleanly [pid 11309]
+[INFO] [lane_detector-7]: process has finished cleanly [pid 11304]
+[ERROR] [obstacle_detector-8]: process has died [pid 11305, exit code 1, cmd 'install/amr_autonomy/lib/amr_autonomy/obstacle_detector --ros-args -r __node:=obstacle_detector --params-file install/amr_bringup/share/amr_bringup/config/autonomy.yaml --params-file /tmp/launch_params_jez_zmw9 --params-file /tmp/launch_params_vtu11408'].
+[ERROR] [gz_sim-1]: process[gz_sim-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [gz_sim-1]: sending signal 'SIGTERM' to process[gz_sim-1]
+[ERROR] [gz_sim-1]: process[gz_sim-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [gz_sim-1]: sending signal 'SIGKILL' to process[gz_sim-1]
+[ERROR] [gz_sim-1]: process has died [pid 11256, exit code -9, cmd 'gz sim -r -s --headless-rendering evidence/runs/task1_cad_1/world.sdf'].

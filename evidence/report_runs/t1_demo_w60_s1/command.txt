@@ -1,0 +1,3 @@
+date: 2026-12-20T18:16:15+02:00
+ROS_DOMAIN_ID=72 ros2 launch amr_bringup sim.launch.py evaluate:=true run_dir:=evidence/report_runs/t1_demo_w60_s1 task:=1 lane_width:=0.60 vision_demo:=true seed:=1 record_video:=true
+end: 2026-12-20T18:18:36+02:00

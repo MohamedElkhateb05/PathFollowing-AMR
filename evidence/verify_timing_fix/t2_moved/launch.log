@@ -1,0 +1,85 @@
+[INFO] [launch]: All log files can be found below ~/.ros/log/2026-12-20-21-32-39-609892-MSI-58271
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz_sim-1]: process started with pid [58274]
+[INFO] [parameter_bridge-2]: process started with pid [58275]
+[INFO] [robot_state_publisher-3]: process started with pid [58276]
+[INFO] [create-4]: process started with pid [58277]
+[INFO] [ultrasonic_sim-5]: process started with pid [58278]
+[INFO] [base_driver-6]: process started with pid [58304]
+[INFO] [lane_detector-7]: process started with pid [58305]
+[INFO] [obstacle_detector-8]: process started with pid [58306]
+[INFO] [behavior-9]: process started with pid [58307]
+[INFO] [evaluator-10]: process started with pid [58309]
+[robot_state_publisher-3] [INFO] [1797795159.785319752] [robot_state_publisher]: Robot initialized
+[create-4] [INFO] [1797795159.823305111] [ros_gz_sim]: Requesting list of world names.
+[create-4] [INFO] [1797795160.269647086] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1797795160.282262410] [ros_gz_sim]: Entity creation successful.
+[base_driver-6] [INFO] [1797795160.335863233] [base_driver]: base_driver r=0.0321 b=0.3538 output_enabled=True
+[INFO] [create-4]: process has finished cleanly [pid 58277]
+[parameter_bridge-2] [INFO] [1797795160.843097451] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797795160.844291193] [gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797795160.846551548] [gz_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797795160.847710578] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/image_raw (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797795160.848789412] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797795160.850000672] [gz_bridge]: Creating ROS->GZ Bridge: [/wheel_cmd/left (std_msgs/msg/Float64) -> /wheel_cmd/left (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797795160.851198400] [gz_bridge]: Creating ROS->GZ Bridge: [/wheel_cmd/right (std_msgs/msg/Float64) -> /wheel_cmd/right (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797795160.851898251] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/ground_truth/odom (gz.msgs.Odometry) -> /sim/ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="amr"]/link[@name="base_footprint"]/sensor[@name="lane_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="amr"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[parameter_bridge-2] [INFO] [1797795162.682582873] [gz_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[lane_detector-7] [INFO] [1797795162.684145927] [lane_detector]: IPM ready: camera at 0.266,-0.007,0.247
+[behavior-9] [INFO] [1797795163.317723354] [behavior]: EVENT START {"event": "START", "t": 0.64, "odom_x": 0.0, "lane": 0, "y": 0.0001, "psi": -0.0001, "frames": 10}
+[behavior-9] [INFO] [1797795173.133853148] [behavior]: EVENT OBSTACLE_DETECTED {"event": "OBSTACLE_DETECTED", "t": 10.46, "odom_x": 4.2958, "lane": 0, "range_left": 1.11, "range_right": 1.116, "obstacle_x_est": 5.388}
+[behavior-9] [INFO] [1797795173.134337835] [behavior]: EVENT LANE_CHANGE_START {"event": "LANE_CHANGE_START", "t": 10.46, "odom_x": 4.2958, "lane": 0, "from_lane": 0, "to_lane": 1, "range_left": 1.11, "range_right": 1.116}
+[behavior-9] [INFO] [1797795177.710778408] [behavior]: EVENT LANE_CHANGE_DONE {"event": "LANE_CHANGE_DONE", "t": 13.74, "odom_x": 5.4037, "lane": 1}
+[behavior-9] [INFO] [1797795177.750742383] [behavior]: EVENT LANE_ACQUIRED {"event": "LANE_ACQUIRED", "t": 13.780000000000001, "odom_x": 5.4197, "lane": 1, "lane_name": 1}
+[behavior-9] [INFO] [1797795178.331951157] [behavior]: EVENT ARMED {"event": "ARMED", "t": 14.360000000000001, "odom_x": 5.6782, "lane": 1}
+[behavior-9] [INFO] [1797795180.835867503] [behavior]: EVENT OBSTACLE_DETECTED {"event": "OBSTACLE_DETECTED", "t": 16.86, "odom_x": 6.8043, "lane": 1, "range_left": 1.068, "range_right": 1.095, "obstacle_x_est": 7.854}
+[behavior-9] [INFO] [1797795180.836764645] [behavior]: EVENT LANE_CHANGE_START {"event": "LANE_CHANGE_START", "t": 16.86, "odom_x": 6.8043, "lane": 1, "from_lane": 1, "to_lane": 0, "range_left": 1.068, "range_right": 1.095}
+[behavior-9] [INFO] [1797795184.123327093] [behavior]: EVENT LANE_CHANGE_DONE {"event": "LANE_CHANGE_DONE", "t": 20.14, "odom_x": 7.9117, "lane": 0}
+[behavior-9] [INFO] [1797795184.163311289] [behavior]: EVENT LANE_ACQUIRED {"event": "LANE_ACQUIRED", "t": 20.18, "odom_x": 7.9276, "lane": 0, "lane_name": 0}
+[behavior-9] [INFO] [1797795184.743032106] [behavior]: EVENT ARMED {"event": "ARMED", "t": 20.76, "odom_x": 8.1847, "lane": 0}
+[behavior-9] [INFO] [1797795189.391209025] [behavior]: EVENT FINISHED {"event": "FINISHED", "t": 25.400000000000002, "odom_x": 10.0006, "lane": 0}
+[behavior-9] [INFO] [1797795189.649591903] [behavior]: EVENT STOPPED {"event": "STOPPED", "t": 25.66, "odom_x": 10.0397, "lane": 0}
+[evaluator-10] [INFO] [1797795192.127089688] [evaluator]: RESULT {"success": true, "clean": true, "end": "finished", "finish_time": 24.68, "wheel_tape_contacts": {"outer": 0, "divider": 4, "divider_outside_commanded_change": 0}, "collisions": 0}
+[INFO] [evaluator-10]: process has finished cleanly [pid 58309]
+[INFO] [behavior-9]: sending signal 'SIGINT' to process[behavior-9]
+[INFO] [obstacle_detector-8]: sending signal 'SIGINT' to process[obstacle_detector-8]
+[INFO] [lane_detector-7]: sending signal 'SIGINT' to process[lane_detector-7]
+[INFO] [base_driver-6]: sending signal 'SIGINT' to process[base_driver-6]
+[INFO] [ultrasonic_sim-5]: sending signal 'SIGINT' to process[ultrasonic_sim-5]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gz_sim-1]: sending signal 'SIGINT' to process[gz_sim-1]
+[robot_state_publisher-3] [INFO] [1797795192.431489520] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1797795192.433676690] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ultrasonic_sim-5] Traceback (most recent call last):
+[ultrasonic_sim-5]   File "install/amr_sim/lib/amr_sim/ultrasonic_sim", line 33, in <module>
+[ultrasonic_sim-5]     sys.exit(load_entry_point('amr-sim', 'console_scripts', 'ultrasonic_sim')())
+[ultrasonic_sim-5]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ultrasonic_sim-5]   File "build/amr_sim/amr_sim/ultrasonic_sim.py", line 94, in main
+[ultrasonic_sim-5]     rclpy.spin(node)
+[ultrasonic_sim-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[ultrasonic_sim-5]     executor.spin_once()
+[ultrasonic_sim-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[ultrasonic_sim-5]     self._spin_once_impl(timeout_sec)
+[ultrasonic_sim-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[ultrasonic_sim-5]     raise handler.exception()
+[ultrasonic_sim-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[ultrasonic_sim-5]     result = coro.send(None)
+[ultrasonic_sim-5]              ^^^^^^^^^^^^^^^
+[ultrasonic_sim-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 584, in handler
+[ultrasonic_sim-5]     call_coroutine = take_from_wait_list(entity)
+[ultrasonic_sim-5]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ultrasonic_sim-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 470, in _take_subscription
+[ultrasonic_sim-5]     msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+[ultrasonic_sim-5]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ultrasonic_sim-5] RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 58275]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 58276]
+[INFO] [obstacle_detector-8]: process has finished cleanly [pid 58306]
+[INFO] [behavior-9]: process has finished cleanly [pid 58307]
+[INFO] [base_driver-6]: process has finished cleanly [pid 58304]
+[INFO] [lane_detector-7]: process has finished cleanly [pid 58305]
+[ERROR] [ultrasonic_sim-5]: process has died [pid 58278, exit code 1, cmd 'install/amr_sim/lib/amr_sim/ultrasonic_sim --ros-args -r __node:=ultrasonic_sim --params-file /tmp/launch_params_9extq99t --params-file /tmp/launch_params_uwcsb6vi'].
+[INFO] [gz_sim-1]: process has finished cleanly [pid 58274]

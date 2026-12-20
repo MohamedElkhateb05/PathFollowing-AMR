@@ -1,0 +1,8 @@
+base_t1_demo_s0        header stamps            lateral RMSE corr/prior/odom  4.25/ 4.23/  6.28 mm (mean +4.17)  heading 0.16/0.21 deg  within 2SD  10.3%  NEES   9.94  tracking 3.39 mm
+base_t1_fwd_s0         header stamps            lateral RMSE corr/prior/odom  4.02/ 4.00/  5.91 mm (mean +3.99)  heading 0.15/0.08 deg  within 2SD  11.8%  NEES   8.66  tracking 3.21 mm
+base_t1_fwd_s1         header stamps            lateral RMSE corr/prior/odom  4.05/ 4.03/  6.73 mm (mean +4.04)  heading 0.14/0.11 deg  within 2SD  11.8%  NEES   8.58  tracking 3.29 mm
+base_t1_fwd_s2         header stamps            lateral RMSE corr/prior/odom  3.97/ 3.95/  2.05 mm (mean +3.92)  heading 0.16/0.04 deg  within 2SD  12.0%  NEES   8.59  tracking 3.17 mm
+base_t2_s0             header stamps            lateral RMSE corr/prior/odom  4.83/ 4.85/  9.73 mm (mean +4.10)  heading 0.47/0.20 deg  within 2SD  33.1%  NEES   6.86  tracking 3.43 mm
+base_t2_s1             header stamps            lateral RMSE corr/prior/odom  4.12/ 4.11/ 20.67 mm (mean +3.87)  heading 0.25/0.30 deg  within 2SD  32.6%  NEES   6.66  tracking 3.60 mm
+base_t2_s2             header stamps            lateral RMSE corr/prior/odom  4.45/ 4.44/ 13.62 mm (mean +4.06)  heading 0.24/0.20 deg  within 2SD  32.4%  NEES   6.85  tracking 3.76 mm
+base_t2_w40_s0         header stamps            lateral RMSE corr/prior/odom  5.34/ 5.39/ 45.04 mm (mean +3.58)  heading 1.00/0.64 deg  within 2SD  28.7%  NEES   8.80  tracking 3.75 mm

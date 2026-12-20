@@ -1,0 +1,22 @@
+# colcon outputs (regenerate with `colcon build --symlink-install`)
+build/
+install/
+log/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local run outputs and rosbags
+/tmp/
+*.mcap
+*.db3
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

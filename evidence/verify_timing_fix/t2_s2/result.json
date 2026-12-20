@@ -1,0 +1,165 @@
+{
+ "end": "finished",
+ "success": true,
+ "clean": true,
+ "finish_time": 24.660000000000004,
+ "lane_sequence": [
+  "right",
+  "left",
+  "right"
+ ],
+ "expected_lane_sequence": [
+  "right",
+  "left",
+  "right"
+ ],
+ "lane_error_rms": 0.0008959585972883606,
+ "lane_error_max": 0.004130477010576228,
+ "wheel_tape_contacts": {
+  "outer": 0,
+  "divider": 4,
+  "divider_outside_commanded_change": 0
+ },
+ "tape_contact_detail": {
+  "outer_right": {
+   "kind": "outer",
+   "events": 0,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 0
+  },
+  "divider_1": {
+   "kind": "divider",
+   "events": 4,
+   "during_commanded_lane_change": 4,
+   "outside_lane_change": 0
+  },
+  "outer_left": {
+   "kind": "outer",
+   "events": 0,
+   "during_commanded_lane_change": 0,
+   "outside_lane_change": 0
+  }
+ },
+ "footprint_outer_tape_contact_events": 0,
+ "footprint_max_intrusion_into_outer_tape_m": 0.0,
+ "footprint_left_road": false,
+ "collisions": 0,
+ "min_obstacle_clearance_m": {
+  "obstacle_1": 0.232,
+  "obstacle_2": 0.2336
+ },
+ "first_range_below_detect_range": {
+  "left": {
+   "t": 7.28,
+   "truth_x": 2.383712628999449
+  },
+  "right": {
+   "t": 7.32,
+   "truth_x": 2.4017372587270476
+  }
+ },
+ "events": [
+  {
+   "event": "OBSTACLE_DETECTED",
+   "sim_t": 7.561000000000001,
+   "truth_x": 2.5098932521034434,
+   "truth_y": -0.30107411906032056,
+   "truth_nose_x": 2.8007932520622534,
+   "odom_x": 2.793,
+   "range_left": 1.068,
+   "range_right": 1.083,
+   "from_lane": null,
+   "to_lane": null,
+   "reason": null
+  },
+  {
+   "event": "LANE_CHANGE_START",
+   "sim_t": 7.562,
+   "truth_x": 2.5098932521034434,
+   "truth_y": -0.30107411906032056,
+   "truth_nose_x": 2.8007932520622534,
+   "odom_x": 2.793,
+   "range_left": 1.068,
+   "range_right": 1.083,
+   "from_lane": 0,
+   "to_lane": 1,
+   "reason": null
+  },
+  {
+   "event": "LANE_ACQUIRED",
+   "sim_t": 10.881,
+   "truth_x": 3.6220983310785977,
+   "truth_y": 0.3035767624493151,
+   "truth_nose_x": 3.9122571733195994,
+   "odom_x": 3.9167,
+   "range_left": null,
+   "range_right": null,
+   "from_lane": null,
+   "to_lane": null,
+   "reason": null
+  },
+  {
+   "event": "OBSTACLE_DETECTED",
+   "sim_t": 17.221,
+   "truth_x": 6.473952610447675,
+   "truth_y": 0.30083673339877354,
+   "truth_nose_x": 6.764852604105549,
+   "odom_x": 6.7682,
+   "range_left": 1.155,
+   "range_right": 1.131,
+   "from_lane": null,
+   "to_lane": null,
+   "reason": null
+  },
+  {
+   "event": "LANE_CHANGE_START",
+   "sim_t": 17.223000000000003,
+   "truth_x": 6.473952610447675,
+   "truth_y": 0.30083673339877354,
+   "truth_nose_x": 6.764852604105549,
+   "odom_x": 6.7682,
+   "range_left": 1.155,
+   "range_right": 1.131,
+   "from_lane": 1,
+   "to_lane": 0,
+   "reason": null
+  },
+  {
+   "event": "LANE_ACQUIRED",
+   "sim_t": 20.541,
+   "truth_x": 7.586681121696508,
+   "truth_y": -0.3046782099250191,
+   "truth_nose_x": 7.876857632351504,
+   "odom_x": 7.89,
+   "range_left": null,
+   "range_right": null,
+   "from_lane": null,
+   "to_lane": null,
+   "reason": null
+  },
+  {
+   "event": "FINISHED",
+   "sim_t": 25.84,
+   "truth_x": 9.694442943311335,
+   "truth_y": -0.3003955867625547,
+   "truth_nose_x": 9.985342941632872,
+   "odom_x": 10.0003,
+   "range_left": null,
+   "range_right": null,
+   "from_lane": null,
+   "to_lane": null,
+   "reason": null
+  }
+ ],
+ "final_x": 9.728297119202864,
+ "scoring_notes": [
+  "Wheel/tape contact = tyre contact patch overlapping a tape strip; one event per onset.",
+  "Divider contacts during a commanded lane change are logged separately; whether they count as brief 7.2 \"touched the tape\" points is a TA decision (crossing is unavoidable).",
+  "Finish time = nose crossing x=0 to nose crossing x=L (truth)."
+ ],
+ "label": "task2 cad",
+ "debug_images": {
+  "follow": "evidence/verify_timing_fix/t2_s2/debug_follow.png",
+  "change": "evidence/verify_timing_fix/t2_s2/debug_change.png"
+ }
+}

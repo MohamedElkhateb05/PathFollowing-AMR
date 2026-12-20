@@ -1,0 +1,29 @@
+/gz_bridge
+  Subscribers:
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /wheel_cmd/left: std_msgs/msg/Float64
+    /wheel_cmd/right: std_msgs/msg/Float64
+  Publishers:
+    /camera/camera_info: sensor_msgs/msg/CameraInfo
+    /camera/image_raw: sensor_msgs/msg/Image
+    /clock: rosgraph_msgs/msg/Clock
+    /imu/data: sensor_msgs/msg/Imu
+    /joint_states: sensor_msgs/msg/JointState
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+    /sim/ground_truth/odom: nav_msgs/msg/Odometry
+  Service Servers:
+    /gz_bridge/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /gz_bridge/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /gz_bridge/get_parameters: rcl_interfaces/srv/GetParameters
+    /gz_bridge/get_type_description: type_description_interfaces/srv/GetTypeDescription
+    /gz_bridge/list_parameters: rcl_interfaces/srv/ListParameters
+    /gz_bridge/set_parameters: rcl_interfaces/srv/SetParameters
+    /gz_bridge/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

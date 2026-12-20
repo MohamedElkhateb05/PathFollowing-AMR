@@ -1,0 +1,23 @@
+# Hardware ROS interface contract (models unconfirmed; fill in once parts are chosen).
+# The autonomy stack is identical in sim and on hardware; only these producers change.
+inputs:
+  /camera/image_raw:   {type: sensor_msgs/Image, rate: ">=15 Hz", frame: camera_optical_frame, note: "v4l2_camera or usb_cam; 320x240 is enough"}
+  /camera/camera_info: {type: sensor_msgs/CameraInfo, note: "calibrate: ros2 run camera_calibration cameracalibrator"}
+  /imu/data:           {type: sensor_msgs/Imu, rate: ">=100 Hz", frame: imu_link, note: "z gyro used; remove bias at standstill"}
+  /joint_states:       {type: sensor_msgs/JointState, rate: ">=50 Hz", names: [left_wheel_joint, right_wheel_joint],
+                        note: "position [rad] (wheel, after gearbox), forward = positive for BOTH wheels"}
+  /ultrasonic/left:    {type: sensor_msgs/Range, rate: "10-20 Hz, triggered alternately", frame: ultrasonic_left_link,
+                        note: "+inf when no echo; NaN for invalid; radiation_type ULTRASOUND"}
+  /ultrasonic/right:   {type: sensor_msgs/Range, frame: ultrasonic_right_link}
+outputs:
+  /wheel_cmd/left:     {type: std_msgs/Float64, unit: rad/s, note: "motor controller closes wheel speed loop"}
+  /wheel_cmd/right:    {type: std_msgs/Float64, unit: rad/s}
+safety:
+  output_enabled_default: false
+  cmd_timeout_s: 0.5            # base_driver zeroes commands if /cmd_vel stops
+calibration_todo:
+  - measure wheel radius (roll 5 m, count revolutions) and track (spin 10 turns in place) -> geometry yaml
+  - set left_sign/right_sign on base_driver if an encoder or motor is mirrored
+  - camera intrinsics + measured mount (x, z, pitch) -> geometry yaml camera block
+  - ultrasonic mount poses and beam angle; verify detect_range attribution bound (README)
+  - dark_threshold under the room's lighting; tape width

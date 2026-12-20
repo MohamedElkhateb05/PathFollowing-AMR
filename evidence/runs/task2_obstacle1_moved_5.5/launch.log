@@ -1,0 +1,63 @@
+[INFO] [launch]: All log files can be found below ~/.ros/log/2026-12-16-21-30-42-352264-MSI-15628
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz_sim-1]: process started with pid [15631]
+[INFO] [parameter_bridge-2]: process started with pid [15632]
+[INFO] [robot_state_publisher-3]: process started with pid [15633]
+[INFO] [create-4]: process started with pid [15634]
+[INFO] [ultrasonic_sim-5]: process started with pid [15635]
+[INFO] [base_driver-6]: process started with pid [15667]
+[INFO] [lane_detector-7]: process started with pid [15668]
+[INFO] [obstacle_detector-8]: process started with pid [15669]
+[INFO] [behavior-9]: process started with pid [15670]
+[INFO] [evaluator-10]: process started with pid [15671]
+[robot_state_publisher-3] [INFO] [1797449442.473723601] [robot_state_publisher]: Robot initialized
+[create-4] [INFO] [1797449442.513937375] [ros_gz_sim]: Requesting list of world names.
+[base_driver-6] [INFO] [1797449442.874638808] [base_driver]: base_driver r=0.0321 b=0.3538 output_enabled=True
+[create-4] [INFO] [1797449442.898769023] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1797449442.910190056] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-4]: process has finished cleanly [pid 15634]
+[parameter_bridge-2] [INFO] [1797449443.515424237] [gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449443.517085016] [gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449443.518814176] [gz_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449443.519451541] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/image_raw (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449443.519994587] [gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449443.520596616] [gz_bridge]: Creating ROS->GZ Bridge: [/wheel_cmd/left (std_msgs/msg/Float64) -> /wheel_cmd/left (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449443.521393117] [gz_bridge]: Creating ROS->GZ Bridge: [/wheel_cmd/right (std_msgs/msg/Float64) -> /wheel_cmd/right (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1797449443.521920910] [gz_bridge]: Creating GZ->ROS Bridge: [/sim/ground_truth/odom (gz.msgs.Odometry) -> /sim/ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="amr"]/link[@name="base_footprint"]/sensor[@name="lane_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz_sim-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="amr"]/link[@name="base_footprint"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[parameter_bridge-2] [INFO] [1797449445.166611112] [gz_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[lane_detector-7] [INFO] [1797449445.172747566] [lane_detector]: IPM ready: camera at 0.266,-0.007,0.247
+[behavior-9] [INFO] [1797449445.821609744] [behavior]: EVENT START {"event": "START", "t": 0.66, "odom_x": 0.0, "lane": 0, "y": 0.0043, "psi": -0.0013}
+[behavior-9] [INFO] [1797449455.609675616] [behavior]: EVENT OBSTACLE_DETECTED {"event": "OBSTACLE_DETECTED", "t": 10.46, "odom_x": 4.2876, "lane": 0, "range_left": 1.095, "range_right": 1.08, "obstacle_x_est": 5.35}
+[behavior-9] [INFO] [1797449455.610186850] [behavior]: EVENT LANE_CHANGE_START {"event": "LANE_CHANGE_START", "t": 10.46, "odom_x": 4.2876, "lane": 0, "from_lane": 0, "to_lane": 1, "range_left": 1.095, "range_right": 1.08}
+[behavior-9] [INFO] [1797449458.164644570] [behavior]: EVENT LANE_CHANGE_DONE {"event": "LANE_CHANGE_DONE", "t": 13.46, "odom_x": 5.3915, "lane": 1}
+[behavior-9] [INFO] [1797449458.184351977] [behavior]: EVENT LANE_ACQUIRED {"event": "LANE_ACQUIRED", "t": 13.48, "odom_x": 5.3995, "lane": 1, "lane_name": 1}
+[behavior-9] [INFO] [1797449458.764062248] [behavior]: EVENT ARMED {"event": "ARMED", "t": 14.06, "odom_x": 5.6578, "lane": 1}
+[behavior-9] [INFO] [1797449461.265647285] [behavior]: EVENT OBSTACLE_DETECTED {"event": "OBSTACLE_DETECTED", "t": 16.560000000000002, "odom_x": 6.7842, "lane": 1, "range_left": 1.098, "range_right": 1.098, "obstacle_x_est": 7.864}
+[behavior-9] [INFO] [1797449461.265981129] [behavior]: EVENT LANE_CHANGE_START {"event": "LANE_CHANGE_START", "t": 16.560000000000002, "odom_x": 6.7842, "lane": 1, "from_lane": 1, "to_lane": 0, "range_left": 1.098, "range_right": 1.098}
+[behavior-9] [INFO] [1797449464.269643007] [behavior]: EVENT LANE_CHANGE_DONE {"event": "LANE_CHANGE_DONE", "t": 19.560000000000002, "odom_x": 7.8873, "lane": 0}
+[behavior-9] [INFO] [1797449464.289101475] [behavior]: EVENT LANE_ACQUIRED {"event": "LANE_ACQUIRED", "t": 19.580000000000002, "odom_x": 7.8957, "lane": 0, "lane_name": 0}
+[behavior-9] [INFO] [1797449464.869190825] [behavior]: EVENT ARMED {"event": "ARMED", "t": 20.16, "odom_x": 8.1537, "lane": 0}
+[behavior-9] [INFO] [1797449469.650313223] [behavior]: EVENT FINISHED {"event": "FINISHED", "t": 24.94, "odom_x": 10.0026, "lane": 0}
+[behavior-9] [INFO] [1797449469.910233245] [behavior]: EVENT STOPPED {"event": "STOPPED", "t": 25.200000000000003, "odom_x": 10.0413, "lane": 0}
+[evaluator-10] [INFO] [1797449471.843580333] [evaluator]: RESULT {"success": false, "clean": false, "end": "finished", "finish_time": 24.12, "wheel_tape_contacts": {"outer": 3, "divider": 3, "divider_outside_commanded_change": 1}, "collisions": 0}
+[INFO] [evaluator-10]: process has finished cleanly [pid 15671]
+[INFO] [behavior-9]: sending signal 'SIGINT' to process[behavior-9]
+[INFO] [obstacle_detector-8]: sending signal 'SIGINT' to process[obstacle_detector-8]
+[INFO] [lane_detector-7]: sending signal 'SIGINT' to process[lane_detector-7]
+[INFO] [base_driver-6]: sending signal 'SIGINT' to process[base_driver-6]
+[INFO] [ultrasonic_sim-5]: sending signal 'SIGINT' to process[ultrasonic_sim-5]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gz_sim-1]: sending signal 'SIGINT' to process[gz_sim-1]
+[robot_state_publisher-3] [INFO] [1797449472.021886892] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1797449472.022429672] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [gz_sim-1]: process has finished cleanly [pid 15631]
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 15632]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 15633]
+[INFO] [obstacle_detector-8]: process has finished cleanly [pid 15669]
+[INFO] [behavior-9]: process has finished cleanly [pid 15670]
+[INFO] [ultrasonic_sim-5]: process has finished cleanly [pid 15635]
+[INFO] [base_driver-6]: process has finished cleanly [pid 15667]
+[INFO] [lane_detector-7]: process has finished cleanly [pid 15668]
