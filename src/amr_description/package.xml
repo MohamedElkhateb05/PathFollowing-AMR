@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>MCT443s AMR description: SolidWorks CAD port (traceable) and width-compliant proxy.</description>
   <maintainer email="team@example.com">MCT443s team</maintainer>
-  <license>Apache-2.0</license>
+  <license>MIT</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>xacro</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
