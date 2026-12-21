@@ -37,6 +37,34 @@ Each recording shows Gazebo (left), RViz with the sonar cones and camera debug v
 
 [Download Task 1 MP4](https://raw.githubusercontent.com/MohamedElkhateb05/PathFollowing-AMR/main/media/AMR-Task1.mp4) · [Download Task 2 MP4](https://raw.githubusercontent.com/MohamedElkhateb05/PathFollowing-AMR/main/media/AMR-Task2.mp4)
 
+## 👁 What the robot sees
+
+These are the robot's own camera frames, recorded live during two scored runs, with the lane detector's output drawn on top.
+
+| Task 1 · camera view | Task 2 · camera view |
+|:---:|:---:|
+| <a href="media/camera_task1.mp4"><img src="media/camera_task1.gif" width="400" alt="Robot camera in Task 1: NO LANE while searching, then both tape lines locked during lane following"></a> | <a href="media/camera_task2.mp4"><img src="media/camera_task2.gif" width="400" alt="Robot camera in Task 2: the box grows ahead, one boundary is tracked during each lane change"></a> |
+| [▶ Camera MP4 (28 s)](media/camera_task1.mp4) | [▶ Camera MP4 (26 s)](media/camera_task2.mp4) |
+
+How to read the overlay:
+
+- **Green lines:** the tape lines found in this frame, fitted in the bird's-eye view.
+- **Cyan line:** the estimated lane centre.
+- **Black inset (bottom right):** the bird's-eye view the detector works in.
+- **Red text (top):** what is published on `/lane/estimate`:
+  - `e`: offset from the lane centre in metres;
+  - `psi`: heading relative to the lane in degrees;
+  - `c`: confidence;
+  - `n`: number of boundaries seen.
+- **Bottom bar:** the task, the simulation time and the behaviour state.
+
+What to watch for:
+
+- **Task 1.** `NO LANE` shows while the robot searches. Once both lines lock, `c = 1.00` and `e` stays within ±2 mm.
+- **Task 2.** The box grows in the middle of the view until the sonars trigger. During each `LANE_CHANGE` only one boundary is visible (`n` and `c` drop), and the EKF carries the estimate until the target lane is acquired.
+
+The previews play at 2× speed. These recordings come from the runs in [`evidence/report_runs/`](evidence/report_runs/). Record your own with `evaluate:=true record_video:=true`.
+
 ## 📊 Results at a glance
 
 Latest code, 0.60 m demonstration lanes. Three seeds per task, scored automatically against Gazebo ground truth:
@@ -54,6 +82,7 @@ The state estimator tracks the robot's lateral position to about **1.4 mm RMSE**
 
 ## 📑 Contents
 
+- [What the robot sees](#-what-the-robot-sees)
 - [Project overview](#-project-overview)
 - [Get started](#-get-started)
 - [Demo guide](#-demo-guide): [One-command demo](#one-command-demo) · [Scenario tests](#scenario-tests) · [Troubleshooting](#troubleshooting)
@@ -484,7 +513,7 @@ PathFollowing-AMR/
 │   ├── estimation_fix/         # camera-bias fix, matched before/after, NEES metrics
 │   ├── estimation/, runs/      # earlier development runs (history)
 │   └── *.png                   # robot renders, top-down plots, camera overlays
-├── media/                      # AMR-Task1.mp4, AMR-Task2.mp4 and their GIF previews
+├── media/                      # task videos, robot camera recordings and their GIF previews
 ├── docs/
 │   ├── figures/                # figures used in this README
 │   └── screenshots/            # stills from the task videos
