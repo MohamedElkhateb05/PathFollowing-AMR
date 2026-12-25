@@ -4,8 +4,12 @@ MCT443s Design of Autonomous Systems · Ain Shams University · Faculty of Engin
 
 <p align="center">
   <a href="#-get-started">Get started</a> ·
-  <a href="media/AMR-Task1.mp4">▶ Task 1 video (39 s)</a> ·
-  <a href="media/AMR-Task2.mp4">▶ Task 2 video (37 s)</a> ·
+  <a href="#-real-hardware-runs">🤖 Hardware runs</a> ·
+  <a href="media/hardware_task1.mp4">▶ Hardware Task 1 (44 s)</a> ·
+  <a href="media/hardware_task2.mp4">▶ Hardware Task 2 (63 s)</a> ·
+  <a href="media/AMR-Task1.mp4">▶ Sim Task 1 (39 s)</a> ·
+  <a href="media/AMR-Task2.mp4">▶ Sim Task 2 (37 s)</a> ·
+  <a href="#-hardware-stack">Hardware stack</a> ·
   <a href="#-how-it-works">How it works</a> ·
   <a href="#-team">Meet the team</a>
 </p>
@@ -13,9 +17,9 @@ MCT443s Design of Autonomous Systems · Ain Shams University · Faculty of Engin
 <p align="center">
   <img alt="ROS 2 Jazzy" src="https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros&logoColor=white">
   <img alt="Gazebo Harmonic" src="https://img.shields.io/badge/Gazebo-Harmonic-F58113">
+  <img alt="ESP32 micro-ROS" src="https://img.shields.io/badge/ESP32-micro--ROS-E7352C?logo=espressif&logoColor=white">
   <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-163747?logo=python&logoColor=white">
   <img alt="OpenCV" src="https://img.shields.io/badge/OpenCV-IPM_lanes-5C3EE8?logo=opencv&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-30_passed-007C68">
   <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-163747">
 </p>
 
@@ -35,7 +39,21 @@ No lane change is timed. Each one starts from a sensor detection and ends after 
 
 Each recording shows Gazebo (left), RViz with the sonar cones and camera debug view (right), and the live `/behavior/events` log (terminal). The previews play about 2× faster than real time.
 
-[Download Task 1 MP4](https://raw.githubusercontent.com/MohamedElkhateb05/PathFollowing-AMR/main/media/AMR-Task1.mp4) · [Download Task 2 MP4](https://raw.githubusercontent.com/MohamedElkhateb05/PathFollowing-AMR/main/media/AMR-Task2.mp4)
+[Download Sim Task 1 MP4](https://raw.githubusercontent.com/MohamedElkhateb05/PathFollowing-AMR/main/media/AMR-Task1.mp4) · [Download Sim Task 2 MP4](https://raw.githubusercontent.com/MohamedElkhateb05/PathFollowing-AMR/main/media/AMR-Task2.mp4)
+
+## 🤖 Real hardware runs
+
+The same ROS 2 autonomy core deployed onto our physical **35 cm-wide differential-drive robot** (ESP32 + micro-ROS low-level controller, onboard ROS 2 Jazzy high-level stack, USB webcam, MPU6500 IMU, 4× quadrature encoders, and dual HC-SR04 ultrasonics) driving real **40 cm black electrical-tape lanes** on a glossy granite corridor floor:
+
+- **Hardware Task 1:** single-lane black-tape following using calibrated ground-plane IPM vision, Road-Frame EKF, and Adaptive-Lookahead Pure Pursuit.
+- **Hardware Task 2:** two-lane ultrasonic-triggered obstacle avoidance around two corridor boxes using debounced dual-sonar detection and smooth quintic S-curve lane switching.
+
+| Hardware Task 1 · Real 40 cm lane following | Hardware Task 2 · Real obstacle avoidance & lane switching |
+|:---:|:---:|
+| <a href="media/hardware_task1.mp4"><img src="media/hardware_task1_preview.gif" width="260" alt="Real hardware Task 1: physical AMR following a 40 cm black-tape corridor lane"></a> | <a href="media/hardware_task2.mp4"><img src="media/hardware_task2_preview.gif" width="260" alt="Real hardware Task 2: physical AMR detecting obstacle boxes and switching lanes"></a> |
+| [▶ Watch full Hardware Task 1 run (44 s)](media/hardware_task1.mp4) | [▶ Watch full Hardware Task 2 run (63 s)](media/hardware_task2.mp4) |
+
+[Download Hardware Task 1 MP4](https://raw.githubusercontent.com/MohamedElkhateb05/PathFollowing-AMR/main/media/hardware_task1.mp4) · [Download Hardware Task 2 MP4](https://raw.githubusercontent.com/MohamedElkhateb05/PathFollowing-AMR/main/media/hardware_task2.mp4) · [Hardware Deployment Guide](HARDWARE_GUIDE.md) · [Terminal Run Commands](RUN_COMMANDS.md)
 
 ## 👁 What the robot sees
 
@@ -82,11 +100,13 @@ The state estimator tracks the robot's lateral position to about **1.4 mm RMSE**
 
 ## 📑 Contents
 
+- [Real hardware runs](#-real-hardware-runs)
 - [What the robot sees](#-what-the-robot-sees)
 - [Project overview](#-project-overview)
 - [Get started](#-get-started)
 - [Demo guide](#-demo-guide): [One-command demo](#one-command-demo) · [Scenario tests](#scenario-tests) · [Troubleshooting](#troubleshooting)
 - [How it works](#-how-it-works): [Robot model](#robot-model) · [Odometry](#kinematics-and-odometry) · [Lane detection](#camera-lane-detection) · [Obstacle detection](#obstacle-detection) · [EKF](#state-estimation-road-frame-ekf) · [Control and state machine](#control-and-state-machine)
+- [Hardware stack](#-hardware-stack): [Architecture](#hardware-architecture) · [ESP32 firmware & wiring](#esp32-low-level-firmware--wiring) · [Camera calibration & vision](#two-stage-camera-calibration--glare-adaptive-vision) · [Running on hardware](#running-on-real-hardware)
 - [Evidence](#-evidence): [Robustness scenarios](#robustness-scenarios) · [Estimation accuracy](#estimation-accuracy) · [ROS graph](#ros-graph)
 - [Equations used](#-equations-used)
 - [Repository structure](#-repository-structure)
@@ -97,12 +117,12 @@ The state estimator tracks the robot's lateral position to about **1.4 mm RMSE**
 
 ## 📋 Project overview
 
-The course asks for an autonomous mobile robot that is fully simulated in ROS 2 before it moves to hardware. The robot must handle two tasks on a straight 10 m road made of black electrical tape.
+The course asks for an autonomous mobile robot that is fully simulated in ROS 2 and deployed onto physical hardware. The robot must handle two tasks on a straight 10 m road made of black electrical tape.
 
-| Task | What the robot must do | Sensors used | Status |
-|------|------------------------|--------------|--------|
-| **Task 1** · Lane following | Follow the lane centre, hold heading, finish without leaving the lane | Camera, IMU, wheel encoders | ✅ 3/3 clean |
-| **Task 2** · Obstacle avoidance | Start in the right lane, pass a box at 4 m (right lane) and one at 8 m (left lane), and finish | Camera, IMU, encoders, 2 × ultrasonic | ✅ 3/3 clean |
+| Task | What the robot must do | Sensors used | Simulation | Real Hardware |
+|------|------------------------|--------------|------------|---------------|
+| **Task 1** · Lane following | Follow the lane centre, hold heading, finish without leaving the lane | Camera, IMU, wheel encoders | ✅ 3/3 clean | ✅ [Verified (44 s)](media/hardware_task1.mp4) |
+| **Task 2** · Obstacle avoidance | Start in the right lane, pass box 1 (right → left), pass box 2 (left → right), and finish | Camera, IMU, encoders, 2 × ultrasonic | ✅ 3/3 clean | ✅ [Verified (63 s)](media/hardware_task2.mp4) |
 
 ### How the system runs
 
@@ -375,6 +395,106 @@ sequenceDiagram
 
 ---
 
+## 🔧 Hardware stack
+
+The physical robot runs a split **High-Level (ROS 2 Jazzy on Laptop WSL2 or Raspberry Pi) + Low-Level (ESP32 micro-ROS)** architecture while sharing the exact same `base_driver`, `obstacle_detector`, and `behavior_core` state machine / Road-Frame EKF used in simulation.
+
+### Hardware architecture
+
+```mermaid
+flowchart LR
+    subgraph HL["High Level — Laptop (WSL2) or Raspberry Pi (ROS 2 Jazzy)"]
+        CAM["camera_node<br/>V4L2 MJPG + undistort"]
+        LC["lane_centering_node<br/>calibrated IPM + glare-adaptive mask"]
+        OD["obstacle_detector<br/>2-sonar debounce"]
+        BD["base_driver<br/>kinematics · /odom · safety gate"]
+        BH["behavior<br/>Road-Frame EKF · Pure Pursuit · S-curve"]
+    end
+
+    subgraph LL["Low Level — ESP32 (100 Hz Arduino + micro-ROS)"]
+        ENC["4x Encoders<br/>2-state Wheel KFs"]
+        IMU["MPU6500 I2C<br/>2-state Heading KF + ZUPT"]
+        US["2x HC-SR04 ISRs<br/>1D Range KFs + EMI filter"]
+        PID["100 Hz PID + FF<br/>L298N PWM + 300 ms watchdog"]
+    end
+
+    CAM -- "/camera/image_raw" --> LC
+    LC -- "/lane/estimate" --> BH
+    ENC -- "/joint_states" --> BD
+    IMU -- "/imu/data" --> BD
+    IMU -- "/imu/data" --> BH
+    US -- "/ultrasonic/left, right" --> OD
+    OD -- "/obstacle/evidence" --> BH
+    BD -- "/odom" --> BH
+    BH -- "/cmd_vel" --> BD
+    BD -- "/wheel_cmd/left, right" --> PID
+```
+
+### ESP32 low-level firmware & wiring
+
+Primary firmware lives in [`firmware/esp32_amr_microros/`](firmware/esp32_amr_microros/) (Arduino IDE + `micro_ros_arduino` Jazzy over USB Serial @ 115200 baud), with a zero-library framed serial fallback in [`firmware/esp32_amr_controller/`](firmware/esp32_amr_controller/) paired with `esp32_bridge_node`.
+
+- **100 Hz real-time control & 5 per-sensor Kalman filters** ([`kalman_filters.h`](firmware/esp32_amr_microros/kalman_filters.h), [`motor_pid.h`](firmware/esp32_amr_microros/motor_pid.h)):
+  - `g_kf_left`, `g_kf_right`: 2-state `[θ, ω]` wheel-encoder Kalman filters on 4× quadrature interrupts.
+  - `g_kf_heading`: 2-state `[ψ, gyro_bias]` MPU6500 heading Kalman filter + 1D gyro-rate filter with standstill ZUPT bias tracking (tuned from 15-min IMU characterization).
+  - `kf_left`, `kf_right`: alternating non-blocking dual HC-SR04 1D range Kalman filters (`ultrasonic_hcsr04.h`) with dual-core-safe spinlock (`portMUX_TYPE`), `< 115 µs` motor-EMI glitch rejection, stuck-`ECHO` pin auto-recovery, and `clear_streak` filtering.
+  - Closed-loop PID + feedforward motor velocity control with a **300 ms hardware watchdog** that cuts PWM if commands stop arriving.
+- **micro-ROS transport hardening** ([`esp32_amr_microros.ino`](firmware/esp32_amr_microros/esp32_amr_microros.ino)): staggered 4-slot round-robin telemetry (12.5 Hz per topic, ~63% of 115200 baud) with 1 KB UART buffers, non-blocking RX spin (`Serial.available() > 0` + timeout `0`), and `micros()`-anchored ROS timestamps.
+
+| Subsystem | Hardware / Spec | ESP32 GPIO (`config.h`) | Key Notes |
+|---|---|---|---|
+| **Chassis geometry** | 35 cm overall width (for 40 cm lanes) | — | `wheel_radius = 0.0325 m`, `wheel_separation = 0.324 m` (`geometry_hardware.yaml`) |
+| **Left DC motor** | L298N (`ENA` / `IN1` / `IN2`) | `19` / `26` / `25` | 1 kHz PWM, `LEFT_MOTOR_SIGN = +1` |
+| **Right DC motor** | L298N (`ENB` / `IN3` / `IN4`) | `18` / `4` / `27` | 1 kHz PWM, `RIGHT_MOTOR_SIGN = +1` |
+| **Wheel encoders** | Dual 4× quadrature (`L` / `R`) | `34, 35` / `32, 33` | `LEFT_ENC_SIGN = -1`, `RIGHT_ENC_SIGN = -1` |
+| **IMU** | MPU6500 / MPU6050 I2C (`0x68`) | `SDA = 21`, `SCL = 22` | `IMU_Z_SIGN = +1.0`, ~1.5 s standstill bias calibration on boot |
+| **Ultrasonics** | 2 × HC-SR04 (`L` / `R` TRIG, ECHO) | `16, 13` / `23, 17` | Mandatory 1 kΩ + 2 kΩ voltage divider on 5 V `ECHO` → 3.3 V |
+| **USB camera** | 640×480 @ 30 Hz MJPG webcam | USB (Host) | Undistorted in `camera_node`, mounted at `z ≈ 0.126 m`, `pitch ≈ 15.3°` |
+
+### Two-stage camera calibration & glare-adaptive vision
+
+The hardware vision package ([`src/amr_autonomy/amr_autonomy/hardware/`](src/amr_autonomy/amr_autonomy/hardware/)) adds a three-step calibration and live-centering pipeline:
+
+1. **Stage 1 — Lens intrinsics (`hardware_calibrate_intrinsics.launch.py`):** checkerboard calibration saved to `~/.ros/amr_hardware/camera_calibration.yaml` (verified at `0.225 px` reprojection error) and applied live in `camera_node`.
+2. **Stage 2 — Ground-plane extrinsics & thresholds (`hardware_calibrate_lanes.launch.py`):** 4-corner black-tape click with sub-pixel tape snapping computes the exact camera-to-ground pose (`R, t`) and saves `~/.ros/amr_hardware/camera_extrinsics.yaml`.
+3. **Stage 3 — Live lane detection & centering (`hardware_lane_centering.launch.py` / `lane_centering_node`):**
+   - **Glare-adaptive hybrid thresholding** (`lane_vision_core.py`) handles reflections on shiny granite floors (`dark_threshold = 165`, `dark_relative = 0.88`, `local_contrast = 20`).
+   - **3D-obstacle & clutter rejection:** HSV saturation filter (`max_saturation = 85`), FOV border-clipped shadow rejection, tight line-fit residual (`≤ 2.5 cm`), parallel `lane_width`-pair scoring, and a live ultrasonic inner-corridor BEV mask (`|y| < 0.13 m`) that removes boxes inside the lane without clipping the outer `±0.20 m` tapes.
+
+### Simulation vs. hardware autonomy tuning
+
+| Parameter / Module | Simulation (`autonomy.yaml`) | Real Hardware (`autonomy_hardware.yaml`) |
+|---|---|---|
+| **Lateral controller** | Modified Stanley (`stanley`) | Adaptive-Lookahead **Pure Pursuit** (`pure_pursuit`, `Ld ∈ [0.24, 0.55] m`) + IMU gyro damping |
+| **Lane width / track length** | `0.60 m` demo / `10.0 m` | `0.40 m` lanes / `10.0 m` (`Right → Left → Right` in Task 2) |
+| **Cruise / lane-change speed** | `0.45` / `0.40 m/s` | `0.30` / `0.28 m/s` (tight 35 cm robot inside 40 cm lanes) |
+| **Lane-change S-curve** | `1.10 m` quintic | `0.95 m` quintic (`max_obstacles: 2`, `maneuver_block_range: 0.05 m`) |
+| **Sonar detection** | `1.20 m`, `consistency: 0.15 m`, `n_confirm: 3` | `1.05 m`, `consistency: 0.08 m`, `n_confirm: 2`, `n_release: 5`, `use_receive_time: true` |
+| **Motor safety gate** | Auto-enabled (`output_enabled: true`) | Disarmed on boot (`output_enabled: false`, `auto_start: false`) until explicitly armed |
+
+### Running on real hardware
+
+Full step-by-step wiring, Arduino IDE setup, and laptop WSL2 / Raspberry Pi commands are documented in [`HARDWARE_GUIDE.md`](HARDWARE_GUIDE.md) and [`RUN_COMMANDS.md`](RUN_COMMANDS.md).
+
+```bash
+# Terminal 1 — micro-ROS serial agent (ESP32 @ 115200 baud)
+bash scripts_pi/run_microros_agent.sh
+
+# Terminal 2 — Full ROS 2 hardware stack (motors stay disarmed until Terminal 3)
+# Task 1 (lane following, ultrasonic automatically bypassed) or Task 2 (obstacle avoidance):
+ros2 launch amr_bringup hardware_robot.launch.py task:=2 variant:=hardware \
+    esp_mode:=microros controller_type:=pure_pursuit lane_width:=0.40 cruise_speed:=0.30 show_gui:=true
+
+# Terminal 3 — Pre-flight topic check, arm & start (or emergency stop anytime)
+bash scripts_pi/check_robot.sh
+bash scripts_pi/start_robot.sh
+# Emergency stop: bash scripts_pi/stop_robot.sh
+```
+
+Or run all three terminals together with `bash scripts_pi/run_all.sh 2 microros 0.30 true` (press `Enter` to arm/start, `Enter` or `Ctrl+C` for E-stop).
+
+---
+
 ## 🔬 Evidence
 
 ### Robustness scenarios
@@ -476,12 +596,22 @@ $$
 y_\text{ref}(s) = y_0 + \Delta y\,(10s^3 - 15s^4 + 6s^5)
 $$
 
-**Lateral control:**
+**Lateral control (simulation — Modified Stanley):**
 
 $$
 \psi_\text{des} = \psi_\text{ref} - \arctan\frac{k_y\,e_y}{v + 0.2},
 \qquad
 \omega = k_h(\psi_\text{des} - \psi) + v\kappa
+$$
+
+**Lateral control (hardware — Adaptive-Lookahead Pure Pursuit + IMU gyro damping):**
+
+$$
+L_d = \operatorname{clamp}\!\left(L_{d,\min} + k_L v,\; L_{d,\min},\; L_{d,\max}\right),
+\qquad
+\kappa_\text{pp} = \frac{2\,y_\text{local}}{L_d^2},
+\qquad
+\omega = v\,\kappa_\text{pp} + k_{\dot\psi}\!\left(\omega - \dot\psi_\text{IMU}\right)
 $$
 
 ---
@@ -493,31 +623,38 @@ $$
 
 ```
 PathFollowing-AMR/
+├── firmware/
+│   ├── esp32_amr_microros/     # Primary ESP32 micro-ROS firmware (100 Hz PID, 5 Kalman filters, EMI-filtered HC-SR04)
+│   └── esp32_amr_controller/   # Zero-library framed-serial ESP32 fallback firmware
+├── scripts_pi/                 # Hardware launchers: run_microros_agent, run_task{1,2}, run_all, check_robot, start/stop
 ├── src/
-│   ├── amr_description/        # URDF/xacro, CAD meshes, geometry_{cad,proxy}.yaml, display.launch.py
+│   ├── amr_description/        # URDF/xacro, CAD meshes, geometry_{cad,proxy,hardware}.yaml, display.launch.py
 │   ├── amr_interfaces/         # LaneEstimate.msg, ObstacleEvidence.msg
 │   ├── amr_autonomy/
 │   │   ├── amr_autonomy/
-│   │   │   ├── base_driver.py      # kinematics, odometry, gyro/encoder blend
-│   │   │   ├── lane_detector.py    # IPM lane detection
-│   │   │   ├── obstacle_detector.py# two-sonar evidence
+│   │   │   ├── base_driver.py      # kinematics, odometry, gyro/encoder blend, output_enabled safety gate
+│   │   │   ├── lane_detector.py    # simulation IPM lane detection
+│   │   │   ├── obstacle_detector.py# two-sonar evidence + hardware cycle diagnostics
 │   │   │   ├── behavior_node.py    # ROS wrapper, 50 Hz loop
-│   │   │   ├── behavior_core.py    # EKF, state machine, controller (pure Python, unit-tested)
-│   │   │   └── kinematics.py
-│   │   └── test/                   # behaviour, estimation, kinematics, lane detector, no-truth tests
+│   │   │   ├── behavior_core.py    # EKF, state machine, Stanley & Pure Pursuit controllers (pure Python)
+│   │   │   ├── kinematics.py
+│   │   │   └── hardware/           # camera_node, lane_centering_node, lane_vision_core, 2-stage calibrators, esp32_bridge
+│   │   └── test/                   # behaviour, estimation, kinematics, hardware vision & stack, no-truth tests
 │   ├── amr_sim/                # world_gen, ultrasonic_sim, evaluator, bridge.yaml, tests
-│   └── amr_bringup/            # sim / demo / hardware launch files, autonomy.yaml
+│   └── amr_bringup/            # sim, demo & hardware_{robot,camera,lane_centering,calibrate_*} launches, config/hardware/
 ├── evidence/
-│   ├── verify_timing_fix/      # latest code: Task 1 ×3, Task 2 ×3, scenarios, load tests
+│   ├── verify_timing_fix/      # latest simulation runs: Task 1 ×3, Task 2 ×3, scenarios, load tests
 │   ├── report_runs/            # 0.60 m and 0.40 m runs, rosbag CSVs, live graph captures
 │   ├── estimation_fix/         # camera-bias fix, matched before/after, NEES metrics
 │   ├── estimation/, runs/      # earlier development runs (history)
 │   └── *.png                   # robot renders, top-down plots, camera overlays
-├── media/                      # task videos, robot camera recordings and their GIF previews
+├── media/                      # simulation & real-hardware task videos, camera recordings and GIF previews
 ├── docs/
 │   ├── figures/                # figures used in this README
 │   └── screenshots/            # stills from the task videos
 ├── tools/                      # CAD processing, batch evaluation and plotting scripts
+├── HARDWARE_GUIDE.md           # Full Raspberry Pi + ESP32 hardware deployment & wiring guide
+├── RUN_COMMANDS.md             # Copy-paste terminal commands for WSL2 laptop & Raspberry Pi
 └── LICENSE
 ```
 
@@ -527,12 +664,10 @@ PathFollowing-AMR/
 
 ## ⚠️ Limitations
 
-- **Simulation only.** `hardware.launch.py` and `amr_bringup/config/hardware.yaml` define the hardware interface, but no hardware run is included.
-- **Lane width.** The tasks are demonstrated in **0.60 m lanes**, as agreed with the course TA.
-  - The CAD robot is 0.400 m wide, wider than the brief's 0.30 m limit.
-  - In the original 0.40 m lanes the same code still completes the right lane sequence with no collision, but the body overlaps the outer tape. See [`evidence/report_runs/`](evidence/report_runs/).
+- **Tight physical clearance (40 cm lanes).** The physical robot is `35 cm` wide inside `40 cm` lanes (`~2.5 cm` total margin per side), requiring accurate camera extrinsics and conservative hardware speeds (`0.30 m/s`). In Gazebo, the CAD model is `0.400 m` wide, so scored simulation demos use **0.60 m lanes** as agreed with the course TA (in 0.40 m simulation lanes the same code completes the manoeuvre sequence without collision, with outer-tape body overlap; see [`evidence/report_runs/`](evidence/report_runs/)).
+- **Floor glare & lighting sensitivity.** Glossy floors with strong overhead reflections brighten black electrical tape; moving to a very different lighting environment may require re-tuning `dark_threshold` / `local_contrast` in `camera_extrinsics.yaml` (Stage 2 calibrator).
 - **Divider crossings.** In Task 2 the wheels must cross the centre tape during each lane change: 4 contacts per run, all during commanded changes.
-- **Blocked target lane.** In 0.60 m lanes the ±12° sonar cones cannot see a box in the adjacent lane before the lane change starts. The robot catches it during the change and stops safely.
+- **Blocked target lane.** In 0.60 m simulation lanes the ±12° sonar cones cannot see a box in the adjacent lane before the lane change starts. The robot catches it during the change and stops safely.
 
 ---
 
