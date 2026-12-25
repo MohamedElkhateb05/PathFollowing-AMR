@@ -10,8 +10,7 @@ MCT443s Design of Autonomous Systems · Ain Shams University · Faculty of Engin
   <a href="media/AMR-Task1.mp4">▶ Sim Task 1 (39 s)</a> ·
   <a href="media/AMR-Task2.mp4">▶ Sim Task 2 (37 s)</a> ·
   <a href="#-hardware-stack">Hardware stack</a> ·
-  <a href="#-how-it-works">How it works</a> ·
-  <a href="#-team">Meet the team</a>
+  <a href="#-how-it-works">How it works</a>
 </p>
 
 <p align="center">
@@ -111,7 +110,6 @@ The state estimator tracks the robot's lateral position to about **1.4 mm RMSE**
 - [Equations used](#-equations-used)
 - [Repository structure](#-repository-structure)
 - [Limitations](#-limitations)
-- [Team](#-team)
 
 ---
 
@@ -607,11 +605,11 @@ $$
 **Lateral control (hardware — Adaptive-Lookahead Pure Pursuit + IMU gyro damping):**
 
 $$
-L_d = \operatorname{clamp}\!\left(L_{d,\min} + k_L v,\; L_{d,\min},\; L_{d,\max}\right),
+L_d = \text{clamp}(L_{d,\min} + k_L v,\ L_{d,\min},\ L_{d,\max}),
 \qquad
-\kappa_\text{pp} = \frac{2\,y_\text{local}}{L_d^2},
+\kappa_\text{pp} = \frac{2 y_\text{local}}{L_d^2},
 \qquad
-\omega = v\,\kappa_\text{pp} + k_{\dot\psi}\!\left(\omega - \dot\psi_\text{IMU}\right)
+\omega = v \kappa_\text{pp} + k_{\dot\psi}(\omega - \dot\psi_\text{IMU})
 $$
 
 ---
@@ -668,19 +666,6 @@ PathFollowing-AMR/
 - **Floor glare & lighting sensitivity.** Glossy floors with strong overhead reflections brighten black electrical tape; moving to a very different lighting environment may require re-tuning `dark_threshold` / `local_contrast` in `camera_extrinsics.yaml` (Stage 2 calibrator).
 - **Divider crossings.** In Task 2 the wheels must cross the centre tape during each lane change: 4 contacts per run, all during commanded changes.
 - **Blocked target lane.** In 0.60 m simulation lanes the ±12° sonar cones cannot see a box in the adjacent lane before the lane change starts. The robot catches it during the change and stops safely.
-
----
-
-## 👥 Team
-
-| Member | Student code | Responsibilities |
-|---|---|---|
-| *Name* | *Code* | Robot modelling and simulation |
-| *Name* | *Code* | ROS 2 software architecture |
-| *Name* | *Code* | Perception and sensing |
-| *Name* | *Code* | State estimation |
-| *Name* | *Code* | Control system design |
-| *Name* | *Code* | Testing and validation |
 
 ---
 
