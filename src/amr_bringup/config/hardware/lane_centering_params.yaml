@@ -1,0 +1,40 @@
+lane_centering_node:
+  ros__parameters:
+    image_topic: "/camera/image_raw"
+    camera_info_topic: "/camera/camera_info"
+    base_frame: "base_footprint"
+
+    # "auto" checks ~/.ros/amr_hardware/ first, then amr_bringup/config/hardware/
+    extrinsic_file: "auto"
+    prefer_tf: false
+
+    # Track geometry (MCT443s brief: 0.40 m lane, ~1.9 cm black electrical tape; demo supports 0.60 m)
+    lane_width: 0.40
+    lane_width_tol: 0.10
+    tape_width: 0.019
+
+    # IPM ground grid in base_footprint (overridden by calibrated camera_extrinsics.yaml if present)
+    roi_x_near: 0.42
+    roi_x_far: 1.15
+    roi_y_half: 0.55
+    ipm_resolution: 0.005
+
+    # Dark-tape thresholding ("hybrid", "sim_median", or "fixed")
+    threshold_mode: "hybrid"
+    dark_threshold: 165
+    dark_relative: 0.88
+    local_contrast: 20
+    bg_blur_px: 31
+
+    bands: 12
+    track_gate_m: 0.09
+    min_band_points: 5
+
+    lookahead_x_m: 0.50
+    smoothing_alpha: 0.65      # Low phase lag for tight 35 cm robot inside 40 cm lane
+    centered_lateral_tol_m: 0.008
+    centered_heading_tol_deg: 1.5
+
+    publish_debug_images: true
+    show_gui: false
+    log_period_sec: 0.5

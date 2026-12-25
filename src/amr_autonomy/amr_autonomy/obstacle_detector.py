@@ -62,6 +62,9 @@ class ObstacleDetector(Node):
         self.consistency = p('consistency', 0.15).value
         self.stale = p('stale_timeout', 0.25).value
         self.min_range = p('min_range', 0.02).value
+        self.use_receive_time = bool(p('use_receive_time', False).value)
+        self.log_readings = bool(p('log_readings', False).value)
+        self.log_period_sec = float(p('log_period_sec', 0.0).value)
         nc, nr = p('n_confirm', 3).value, p('n_release', 3).value
         self.ch = {s: Channel(nc, nr, self.detect) for s in ('left', 'right')}
         self.cls, self.onset = ObstacleEvidence.NONE, Time()
@@ -72,7 +75,8 @@ class ObstacleDetector(Node):
         self.create_timer(1.0 / p('rate', 20.0).value, self.tick)
 
     def on_range(self, side, m):
-        self.ch[side].update(m.range, rclpy.time.Time.from_msg(m.header.stamp), self.min_range)
+        stamp = self.get_clock().now() if self.use_receive_time else rclpy.time.Time.from_msg(m.header.stamp)
+        self.ch[side].update(m.range, stamp, self.min_range)
 
     def tick(self):
         now = self.get_clock().now()
@@ -92,6 +96,18 @@ class ObstacleDetector(Node):
             self.cls, self.onset = cls, now.to_msg()
         e.classification, e.onset = cls, self.onset
         self.pub.publish(e)
+        if self.log_readings:
+            cls_name = ('NONE', 'AHEAD', 'LEFT_ONLY', 'RIGHT_ONLY')[cls] if 0 <= cls <= 3 else str(cls)
+            fmt = lambda r: f'{r:.3f}m' if math.isfinite(r) else str(r)
+            msg = (
+                f'US L={fmt(L.range)}(hit={int(e.left_hit)},b={L.below},f={int(fresh["left"])}) '
+                f'R={fmt(R.range)}(hit={int(e.right_hit)},b={R.below},f={int(fresh["right"])}) '
+                f'| cls={cls_name} nearest={fmt(e.nearest)}'
+            )
+            if self.log_period_sec > 0.0:
+                self.get_logger().info(msg, throttle_duration_sec=self.log_period_sec)
+            else:
+                self.get_logger().info(msg)
 
 
 def main():

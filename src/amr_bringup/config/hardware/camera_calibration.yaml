@@ -1,0 +1,26 @@
+# Default template intrinsic camera calibration (ROS CameraInfo YAML format).
+# Run `ros2 launch amr_bringup hardware_calibrate_intrinsics.launch.py` with a printed
+# checkerboard to save your camera's real calibration to:
+#   ~/.ros/amr_hardware/camera_calibration.yaml
+calibrated: false
+image_width: 640
+image_height: 480
+camera_name: amr_camera
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [554.256, 0.0, 320.0, 0.0, 554.256, 240.0, 0.0, 0.0, 1.0]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.0, 0.0, 0.0, 0.0, 0.0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [554.256, 0.0, 320.0, 0.0, 0.0, 554.256, 240.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+reprojection_error_px: 0.0

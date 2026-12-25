@@ -1,0 +1,21 @@
+# Real physical hardware robot geometry (35 cm overall width inside 40 cm lanes -> ~1.5 cm margin/side!).
+# Update wheel_radius, wheel_separation (tire center-to-center), chassis length, and ultrasonic
+# offsets after measuring your physical robot. Keep wheel_radius & wheel_separation identical
+# in firmware/esp32_amr_microros/config.h!
+variant: hardware
+wheel_radius: 0.0325         # Measure: tire diameter / 2 (or roll 5 m / total wheel radians)
+wheel_width: 0.026
+wheel_separation: 0.3240     # Estimated tire center-to-center for 35 cm overall width (35.0 - 2.6 cm); MEASURE!
+wheel_mass: 0.040
+chassis: {x_min: -0.090, x_max: 0.210, width: 0.295, z_min: 0.000, height: 0.120, mass: 2.50, com: [0.060, 0.0, 0.070]}
+caster: {x: 0.170, radius: 0.015}
+footprint: {x_min: -0.090, x_max: 0.210, half_width: 0.175}   # 0.350 m overall width
+camera: {x: 0.120, y: 0.0, z: 0.300, pitch: 0.62, hfov: 0.85, width: 640, height: 480, rate: 20.0,
+         roi_x_near: 0.30, roi_x_far: 1.20}
+imu: {x: 0.0, y: 0.0, z: 0.070, rate: 50.0}
+ultrasonic:
+  left:  {x: 0.210, y: 0.060, z: 0.060, yaw: 0.0}
+  right: {x: 0.210, y: -0.060, z: 0.060, yaw: 0.0}
+  fov: 0.42                  # HC-SR04 effective cone (~24 deg full angle)
+  min_range: 0.02
+  max_range: 2.0

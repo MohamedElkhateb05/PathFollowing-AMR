@@ -23,10 +23,16 @@ def setup(context):
     nodes = [Node(package='robot_state_publisher', executable='robot_state_publisher',
                   parameters=[{'robot_description': robot_description(variant, False)}])]
     nodes += autonomy_nodes(variant, False, 1 if task == 1 else 2, 0, output_enabled=False, auto_start=False)
-    if LaunchConfiguration('camera').perform(context) == 'v4l2':
+    cam_mode = LaunchConfiguration('camera').perform(context)
+    if cam_mode == 'v4l2':
         nodes.append(Node(package='v4l2_camera', executable='v4l2_camera_node', name='camera',
                           parameters=[{'image_size': [320, 240], 'camera_frame_id': 'camera_optical_frame'}],
                           remappings=[('image_raw', '/camera/image_raw'), ('camera_info', '/camera/camera_info')]))
+    elif cam_mode == 'opencv':
+        from ament_index_python.packages import get_package_share_directory
+        cam_cfg = os.path.join(get_package_share_directory('amr_bringup'), 'config', 'hardware', 'camera_params.yaml')
+        nodes.append(Node(package='amr_autonomy', executable='camera_node', name='camera_node', output='screen',
+                          parameters=[cam_cfg, {'publish_extrinsic_tf': False}]))
     return nodes
 
 
@@ -35,5 +41,6 @@ def generate_launch_description():
         DeclareLaunchArgument('task', default_value='2'),
         DeclareLaunchArgument('variant', default_value='cad',
                               description='geometry file to use; replace with measured robot geometry'),
-        DeclareLaunchArgument('camera', default_value='none', description='none | v4l2 (needs ros-jazzy-v4l2-camera)'),
+        DeclareLaunchArgument('camera', default_value='none',
+                              description='none | opencv (built-in calibrated camera_node) | v4l2'),
         OpaqueFunction(function=setup)])

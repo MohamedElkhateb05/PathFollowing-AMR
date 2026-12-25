@@ -1,0 +1,44 @@
+camera_node:
+  ros__parameters:
+    # Source mode: "device" (USB/V4L2 webcam or Pi cam), "video", "image", or "synthetic"
+    source_type: "device"
+    device_index: 0
+    device_path: ""
+    source_path: ""
+
+    # Capture settings (matches hardware.yaml contract: >=15 Hz, camera_optical_frame)
+    # MJPG avoids truncated green YUYV frames over WSL2 usbipd and low-bandwidth USB buses.
+    width: 640
+    height: 480
+    fps: 30.0
+    fourcc: "MJPG"
+    camera_name: "amr_camera"
+    frame_id: "camera_optical_frame"
+    base_frame: "base_footprint"
+
+    # Optional flip if camera is mounted rotated: -99=none, 0=vertical, 1=horizontal, -1=180 deg
+    flip_code: -99
+
+    # "auto" checks ~/.ros/amr_hardware/ first, then amr_bringup/config/hardware/
+    intrinsic_file: "auto"
+    extrinsic_file: "auto"
+
+    # Undistort /camera/image_raw using calibrated (K, D) and publish rectified K_new with D=0.
+    # Set false during intrinsic checkerboard calibration.
+    undistort: true
+
+    # Broadcast static TF base_footprint -> camera_optical_frame from camera_extrinsics.yaml
+    publish_extrinsic_tf: true
+
+    # Synthetic camera defaults (used only when source_type == "synthetic" for bench testing)
+    synthetic_lane_width_m: 0.40
+    synthetic_tape_width_m: 0.019
+    synthetic_lateral_offset_m: 0.05
+    synthetic_heading_deg: 4.0
+    synthetic_animate: true
+    synthetic_add_distortion: true
+    synthetic_two_lane: false
+    synthetic_camera_x: 0.120
+    synthetic_camera_y: 0.0
+    synthetic_camera_z: 0.300
+    synthetic_camera_pitch_deg: 35.5

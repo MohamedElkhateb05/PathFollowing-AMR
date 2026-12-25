@@ -1,0 +1,22 @@
+esp32_bridge_node:
+  ros__parameters:
+    # "auto" scans /dev/serial/by-id/*, /dev/ttyUSB*, /dev/ttyACM*
+    serial_port: "auto"
+    baud_rate: 115200
+    cmd_rate_hz: 50.0
+    cmd_timeout_sec: 0.25
+    reconnect_interval_sec: 2.0
+
+    left_joint: "left_wheel_joint"
+    right_joint: "right_wheel_joint"
+    imu_frame: "imu_link"
+    us_left_frame: "ultrasonic_left_link"
+    us_right_frame: "ultrasonic_right_link"
+    us_fov: 0.42
+    us_min_range: 0.02
+    us_max_range: 2.0
+
+    # Set true only for offline bench testing without an ESP32 plugged in
+    mock_esp32: false
+    mock_wheel_radius: 0.0325
+    mock_wheel_separation: 0.3240
